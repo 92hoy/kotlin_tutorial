@@ -3,19 +3,18 @@ package com.example.kotlintutorial
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
+import androidx.activity.enableEdgeToEdge
 import com.example.kotlintutorial.ui.navigation.AppNavHost
-import dagger.hilt.android.AndroidEntryPoint
+import com.example.kotlintutorial.ui.theme.KotlinTutorialTheme
 
-/** 앱의 유일한 Activity. Navigation 호스트를 띄우는 역할만 한다. */
-@AndroidEntryPoint
+/** 앱의 유일한 Activity. 전역 테마를 적용하고 Navigation 호스트를 실행한다. */
 class MainActivity : ComponentActivity() {
 
-    /** Compose 콘텐츠를 설정한다. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            KotlinTutorialTheme {
                 AppNavHost()
             }
         }
