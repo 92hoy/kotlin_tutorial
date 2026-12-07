@@ -3,502 +3,396 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kotlin Tutorial — Visual Java vs Kotlin Playground</title>
-  <meta name="description" content="Java 안드로이드 개발자를 위한 Kotlin 핵심 기초 7종 비주얼 인터랙티브 실습" />
+  <title>Kotlin Lab — Java 개발자를 위한 비주얼 코틀린</title>
+  <meta name="description" content="Java vs Kotlin 핵심 문법 실습, 성능 차트, 인터랙티브 코틀린 놀이터" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f7fb;
-      --outer-bg: #eceff6;
+      --bg: #f7f8fc;
       --surface: #ffffff;
-      --surface-variant: #eef0f6;
-      --outline: #e2e6f0;
-      --text: #131624;
-      --text-secondary: #5a6178;
+      --surface-2: #f1f3f9;
+      --border: #e4e7f2;
+      --text: #111422;
+      --text-2: #5b627a;
+      --text-3: #8c93ab;
 
-      --primary: #6741d9;
-      --primary-container: #ede9fe;
-      --on-primary-container: #5b34cc;
+      --primary: #6c47ff;
+      --primary-soft: #efeaff;
+      --primary-text: #5632e6;
 
-      --secondary: #e85d3f;
-      --secondary-container: #ffede8;
-      --on-secondary-container: #c9462a;
+      --java: #ea580c;
+      --java-soft: #fff1e8;
 
-      --tertiary: #0d9488;
-      --tertiary-container: #ccfbf1;
-      --on-tertiary-container: #0f766e;
+      --teal: #0d9488;
+      --teal-soft: #e6faf7;
 
-      --ok-bg: #dcfce7;
-      --ok-fg: #15803d;
-      --warn-bg: #fef3c7;
-      --warn-fg: #b45309;
-      --err-bg: #fee2e2;
-      --err-fg: #b91c1c;
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --err: #dc2626;
+      --err-soft: #fee2e2;
 
-      --code-bg: #1a1e2b;
-      --code-border: #2b3247;
-      --code-text: #e6e9f2;
+      --code-bg: #151926;
+      --code-header: #1c2233;
+      --code-border: #283047;
+      --code-text: #e8ecf8;
       --code-kw: #c084fc;
       --code-str: #6ee7b7;
-      --code-cmt: #6b7590;
+      --code-cmt: #6c7796;
       --code-type: #7dd3fc;
       --code-num: #fbbf24;
 
-      --shadow-shell: 0 20px 60px rgba(19, 22, 36, 0.08);
-      --shadow-modal: 0 24px 64px rgba(19, 22, 36, 0.25);
+      --shadow-sm: 0 2px 8px rgba(17, 20, 34, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 20, 34, 0.08);
+      --shadow-tip: 0 12px 28px rgba(17, 20, 34, 0.16);
     }
 
     [data-theme="dark"] {
-      --bg: #0e1117;
-      --outer-bg: #080a0f;
-      --surface: #161b26;
-      --surface-variant: #1f2636;
-      --outline: #2a3245;
-      --text: #f1f3f9;
-      --text-secondary: #9aa3b8;
+      --bg: #0c0f17;
+      --surface: #141926;
+      --surface-2: #1c2335;
+      --border: #273048;
+      --text: #f3f5fc;
+      --text-2: #9ba3bc;
+      --text-3: #68718d;
 
-      --primary: #a78bfa;
-      --primary-container: #2b2152;
-      --on-primary-container: #c4b5fd;
+      --primary: #9d7dff;
+      --primary-soft: #261d4a;
+      --primary-text: #c4b5fd;
 
-      --secondary: #ff8c70;
-      --secondary-container: #3e2019;
-      --on-secondary-container: #ff9f87;
+      --java: #fb923c;
+      --java-soft: #381f13;
 
-      --tertiary: #2dd4bf;
-      --tertiary-container: #133834;
-      --on-tertiary-container: #5eead4;
+      --teal: #2dd4bf;
+      --teal-soft: #123330;
 
-      --ok-bg: #123324;
-      --ok-fg: #4ade80;
-      --warn-bg: #3b2a10;
-      --warn-fg: #fbbf24;
-      --err-bg: #3b151a;
-      --err-fg: #f87171;
+      --ok: #4ade80;
+      --ok-soft: #123121;
+      --warn: #fbbf24;
+      --warn-soft: #36260d;
+      --err: #f87171;
+      --err-soft: #381519;
 
-      --shadow-shell: 0 24px 70px rgba(0, 0, 0, 0.45);
-      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.4);
+      --shadow-tip: 0 14px 32px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--outer-bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .app-shell {
-      max-width: 540px;
-      min-height: 100dvh;
-      margin: 0 auto;
       background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s, color 0.2s;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      position: relative;
-      box-shadow: var(--shadow-shell);
-      border-left: 1px solid var(--outline);
-      border-right: 1px solid var(--outline);
     }
 
-    @media (max-width: 560px) {
-      .app-shell { border-left: none; border-right: none; box-shadow: none; }
-    }
-
-    /* Top Header */
-    .top-header {
+    /* Top Navbar */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #6c47ff, #ea580c);
+      color: #fff; font-weight: 800; font-size: 16px;
+      display: grid; place-items: center;
+    }
+    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; }
+    .brand-tag {
+      font-size: 11px; font-weight: 600; color: var(--primary-text);
+      background: var(--primary-soft); padding: 2px 8px; border-radius: 999px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none; background: transparent; color: var(--text-2);
+      padding: 7px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: var(--surface); color: var(--primary-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-2); cursor: pointer; display: grid; place-items: center;
+      transition: 0.15s; font-size: 15px;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--primary); }
+
+    @media (max-width: 720px) {
+      .nav-inner { flex-wrap: wrap; padding: 10px 14px; }
+      .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; text-align: center; padding: 7px 8px; font-size: 13px; }
+      .brand-tag { display: none; }
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    @media (max-width: 720px) { .container { padding: 16px 14px 36px; } }
+
+    /* Subtle Hover Info Tooltip (i icon) */
+    .info-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 11px;
+      font-weight: 700;
+      font-style: normal;
+      cursor: help;
+      flex-shrink: 0;
+      transition: 0.15s;
+      vertical-align: middle;
+    }
+    .info-tip:hover, .info-tip:focus-within {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .info-tip .tip-bubble {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      width: 270px;
       background: var(--surface);
-      border-bottom: 1px solid var(--outline);
-      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-tip);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 80;
+      text-align: left;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+    .info-tip:hover .tip-bubble,
+    .info-tip:focus-within .tip-bubble {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .tip-row { display: flex; gap: 6px; font-size: 12px; color: var(--text); margin-top: 4px; }
+    .tip-row:first-child { margin-top: 0; }
+    .tip-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .tip-pro { background: var(--ok); }
+    .tip-con { background: var(--java); }
+    .tip-lbl { font-weight: 700; margin-right: 4px; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #6741d9, #e85d3f);
-      color: #fff; font-weight: 800; font-size: 16px;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
-    .brand-sub { font-size: 11px; color: var(--text-secondary); }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .card-title-wrap { display: flex; align-items: center; gap: 7px; }
+    .card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+    .card-sub { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
 
-    .icon-btn {
-      width: 34px; height: 34px; border-radius: 10px;
-      border: 1px solid transparent; background: transparent;
-      color: var(--text-secondary); cursor: pointer;
-      display: grid; place-items: center; transition: 0.15s;
+    /* Hero Compact */
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: linear-gradient(125deg, #6c47ff 0%, #4324b8 60%, #2a186b 100%);
+      color: #fff;
+      flex-wrap: wrap;
     }
-    .icon-btn:hover { background: var(--surface-variant); color: var(--text); }
-
-    .java-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 5px 10px; border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--secondary) 28%, transparent);
-      background: var(--secondary-container); color: var(--on-secondary-container);
-      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-    .java-chip:hover { filter: brightness(0.96); transform: translateY(-1px); }
-
-    /* Main Content */
-    .main-content {
-      flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px;
-    }
-
-    /* Hero Banner */
-    .hero {
-      border-radius: 22px;
-      background: linear-gradient(135deg, #6741d9 0%, #4322a3 60%, #2d1b69 100%);
-      color: #fff; padding: 20px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .hero-pill {
-      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16); color: #fff;
-    }
-    .hero-link-pill {
-      display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.24);
-      color: #fff; border: none; cursor: pointer; transition: background 0.15s;
-    }
-    .hero-link-pill:hover { background: rgba(255, 255, 255, 0.34); }
-    .hero h1 { font-size: 23px; font-weight: 800; line-height: 1.28; letter-spacing: -0.5px; }
-    .hero p { font-size: 12.5px; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
-
-    /* Hero Visual KPI Strip */
-    .hero-kpis {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding-top: 4px;
-    }
-    .hero-kpi {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .hero-left { max-width: 560px; display: flex; flex-direction: column; gap: 6px; }
+    .hero-left h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+    .hero-left p { font-size: 13.5px; color: rgba(255,255,255,0.85); }
+    .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-stat {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 12px;
-      padding: 8px 10px;
-      display: flex; flex-direction: column; gap: 2px;
+      padding: 10px 14px;
+      min-width: 104px;
     }
-    .hero-kpi-val { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
-    .hero-kpi-lbl { font-size: 10.5px; color: rgba(255, 255, 255, 0.78); }
+    .hero-stat strong { display: block; font-size: 18px; font-weight: 800; }
+    .hero-stat span { font-size: 11px; color: rgba(255,255,255,0.8); }
 
-    /* 3-Tier Strip */
-    .tier-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tier-card {
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 14px;
-      padding: 10px; text-align: left; cursor: pointer;
-      display: flex; flex-direction: column; gap: 3px; transition: 0.15s;
+    /* Topic Selector Strip */
+    .topic-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
     }
-    .tier-card:hover { transform: translateY(-1px); }
-    .tier-card-top { display: flex; align-items: center; justify-content: space-between; }
-    .tier-label { font-size: 13px; font-weight: 700; }
-    .tier-count { font-size: 11px; color: var(--text-secondary); }
-    .tier-focus { font-size: 11.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tier-beginner .tier-label { color: var(--on-primary-container); }
-    .tier-intermediate .tier-label { color: var(--on-tertiary-container); }
-    .tier-advanced .tier-label { color: var(--on-secondary-container); }
-    .tier-card.active.tier-beginner { background: var(--primary-container); border-color: var(--on-primary-container); }
-    .tier-card.active.tier-intermediate { background: var(--tertiary-container); border-color: var(--on-tertiary-container); }
-    .tier-card.active.tier-advanced { background: var(--secondary-container); border-color: var(--on-secondary-container); }
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .topic-pill:hover { border-color: var(--primary); color: var(--text); }
+    .topic-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .lv-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .lv-beginner { background: #a78bfa; }
+    .lv-intermediate { background: #2dd4bf; }
+    .lv-advanced { background: #fb923c; }
+    .topic-pill.active .lv-dot { background: #fff; }
 
-    /* Callout */
-    .callout {
-      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
-      border: 1px solid var(--outline);
+    /* 2-Column Workbench (Left: Interactive, Right: Readable Code) */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
     }
-    .callout.tier-beginner { background: color-mix(in srgb, var(--primary-container) 55%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 28%, transparent); }
-    .callout.tier-intermediate { background: color-mix(in srgb, var(--tertiary-container) 55%, var(--surface)); border-color: color-mix(in srgb, var(--tertiary) 28%, transparent); }
-    .callout.tier-advanced { background: color-mix(in srgb, var(--secondary-container) 55%, var(--surface)); border-color: color-mix(in srgb, var(--secondary) 28%, transparent); }
-    .callout-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .callout-title { font-size: 13px; font-weight: 700; }
-    .callout-desc { font-size: 12.5px; color: var(--text-secondary); }
-    .text-link-btn {
-      align-self: flex-start; background: none; border: none;
-      font-size: 12px; font-weight: 600; color: var(--primary); cursor: pointer; padding: 2px 0;
-    }
-
-    .section-row { display: flex; align-items: center; justify-content: space-between; padding-top: 4px; }
-    .section-title { font-size: 14px; font-weight: 700; }
-
-    /* Lesson Cards with Visual Impact Badge */
-    .card { background: var(--surface); border: 1px solid var(--outline); border-radius: 18px; padding: 15px; }
-    .lesson-card {
-      display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left;
-      cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .lesson-card:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--primary) 50%, var(--outline)); }
-    .lesson-top { display: flex; align-items: center; gap: 12px; width: 100%; }
-    .lesson-icon {
-      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-      flex-shrink: 0; font-size: 20px;
-    }
-    .badge-beginner { background: var(--primary-container); color: var(--on-primary-container); }
-    .badge-intermediate { background: var(--tertiary-container); color: var(--on-tertiary-container); }
-    .badge-advanced { background: var(--secondary-container); color: var(--on-secondary-container); }
-
-    .lesson-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .lesson-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .lesson-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
-    .level-pill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
-    .lesson-sub { font-size: 12.5px; color: var(--text-secondary); }
-
-    .impact-strip {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: color-mix(in srgb, var(--surface-variant) 65%, transparent);
-      border-radius: 10px; padding: 7px 10px; font-size: 11.5px;
-    }
-    .impact-java { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--secondary) 65%, transparent); }
-    .impact-arrow { color: var(--text-secondary); font-weight: 700; }
-    .impact-kt { color: var(--primary); font-weight: 700; font-family: "JetBrains Mono", monospace; }
-    .impact-badge {
-      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      background: var(--ok-bg); color: var(--ok-fg); white-space: nowrap;
+    @media (max-width: 880px) {
+      .workbench { grid-template-columns: 1fr; }
     }
 
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .code-tag {
-      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 2px 7px;
-      border-radius: 6px; background: var(--surface-variant); color: var(--text-secondary);
-    }
-
-    /* Practice Common */
-    .practice-intro {
-      border-radius: 16px; padding: 14px;
-      background: color-mix(in srgb, var(--primary-container) 55%, var(--surface));
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .practice-intro p { font-size: 13px; color: var(--text); }
-    .practice-intro .code-tag { background: var(--surface); color: var(--primary); font-weight: 500; }
-
-    .p-card {
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 16px;
-      padding: 16px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .p-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .p-card-title { font-size: 15px; font-weight: 700; }
-    .p-card-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-
-    /* Visual Stage Container */
-    .visual-stage {
-      background: var(--bg);
-      border: 1px dashed var(--outline);
-      border-radius: 14px;
-      padding: 14px;
+    /* Clean Code Panel */
+    .code-panel {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
-    .stage-label {
+    .code-panel-bar {
+      background: var(--code-header);
+      border-bottom: 1px solid var(--code-border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .code-lang-tabs { display: flex; gap: 6px; }
+    .code-lang-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #9aa4c2;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .code-lang-btn.active-kt { background: rgba(167,139,250,0.2); color: #c4b5fd; border-color: rgba(167,139,250,0.35); }
+    .code-lang-btn.active-java { background: rgba(251,146,60,0.2); color: #fdba74; border-color: rgba(251,146,60,0.35); }
+    .code-lang-btn.active-split { background: rgba(45,212,191,0.18); color: #5eead4; border-color: rgba(45,212,191,0.35); }
+
+    .copy-btn {
+      border: 1px solid var(--code-border);
+      background: rgba(255,255,255,0.05);
+      color: #c5cde3;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+    .code-body {
+      padding: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--code-text);
+      overflow-x: auto;
+    }
+    .code-line { display: flex; gap: 14px; padding: 1px 6px; border-radius: 5px; }
+    .code-line.hl { background: rgba(167,139,250,0.2); }
+    .ln { color: #4d5673; user-select: none; min-width: 18px; text-align: right; font-size: 12px; }
+    .code-divider {
+      border-top: 1px dashed var(--code-border);
+      margin: 12px 0;
+      padding-top: 10px;
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Status Badges */
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-    }
-    .status-ok { background: var(--ok-bg); color: var(--ok-fg); }
-    .status-warn { background: var(--warn-bg); color: var(--warn-fg); }
-    .status-err { background: var(--err-bg); color: var(--err-fg); }
-
-    /* Visual 1: Null Safety Pipeline */
-    .null-node-bar {
-      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-    }
-    .node-box {
-      padding: 7px 12px; border-radius: 10px; font-family: "JetBrains Mono", monospace;
-      font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--outline); background: var(--surface);
-    }
-    .node-box.is-null { border-color: var(--err-fg); background: var(--err-bg); color: var(--err-fg); }
-    .node-box.is-valid { border-color: var(--ok-fg); background: var(--ok-bg); color: var(--ok-fg); }
-    .pipe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 420px) { .pipe-grid { grid-template-columns: 1fr; } }
-    .pipe-cell {
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 12px;
-      padding: 10px; display: flex; flex-direction: column; gap: 6px; transition: 0.2s;
-    }
-    .pipe-cell.danger { border-color: var(--err-fg); background: color-mix(in srgb, var(--err-bg) 45%, var(--surface)); }
-    .pipe-cell-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .pipe-expr { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--primary); font-weight: 600; }
-    .pipe-out { font-size: 13px; font-weight: 700; }
-
-    /* Visual 2: Data Class Bar + Memory Boxes */
-    .loc-compare { display: flex; flex-direction: column; gap: 6px; }
-    .loc-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-    .loc-lang { width: 50px; font-weight: 700; }
-    .loc-track { flex: 1; height: 14px; background: var(--surface-variant); border-radius: 999px; overflow: hidden; }
-    .loc-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-    .loc-fill.java { background: var(--secondary); width: 100%; }
-    .loc-fill.kt { background: var(--primary); width: 5%; min-width: 12px; }
-    .loc-num { width: 42px; text-align: right; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 11.5px; }
-
-    .mem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .mem-box {
-      background: var(--surface); border: 1.5px solid var(--outline); border-radius: 12px;
-      padding: 10px; display: flex; flex-direction: column; gap: 5px;
-    }
-    .mem-box.modified { border-color: var(--primary); }
-    .mem-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); font-family: "JetBrains Mono", monospace; }
-    .mem-field { font-size: 12px; font-family: "JetBrains Mono", monospace; padding: 2px 6px; border-radius: 6px; }
-    .mem-field.changed { background: var(--primary-container); color: var(--on-primary-container); font-weight: 700; }
-
-    /* Visual 3: Collection Funnel & Buckets */
-    .funnel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .task-pill {
-      padding: 5px 9px; border-radius: 9px; font-size: 11.5px; font-weight: 600;
-      border: 1px solid var(--outline); background: var(--surface);
-      display: inline-flex; align-items: center; gap: 5px; transition: opacity 0.2s, transform 0.2s;
-    }
-    .task-pill.filtered-out { opacity: 0.28; text-decoration: line-through; transform: scale(0.95); }
-    .task-pill.active { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
-    .bucket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
-    .bucket-card {
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 12px;
-      padding: 10px; display: flex; flex-direction: column; gap: 5px;
-    }
-    .bucket-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--primary); }
-
-    /* Visual 4: Extension Live Preview Cards */
-    .ext-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ext-tile {
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 12px;
-      padding: 10px; display: flex; flex-direction: column; gap: 4px;
-    }
-    .ext-tile-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text-secondary); }
-    .ext-tile-val { font-size: 15px; font-weight: 800; color: var(--text); word-break: break-all; }
-
-    /* Visual 5: Scope Function 2x2 Matrix */
-    .matrix-table {
-      display: grid; grid-template-columns: 62px 1fr 1fr; gap: 6px; align-items: stretch;
-    }
-    .mx-hdr {
-      font-size: 11px; font-weight: 700; color: var(--text-secondary);
-      display: grid; place-items: center; text-align: center; padding: 4px;
-    }
-    .mx-cell {
-      background: var(--surface); border: 1.5px solid var(--outline); border-radius: 10px;
-      padding: 8px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center;
-    }
-    .mx-btn {
-      padding: 4px 10px; border-radius: 8px; border: 1px solid var(--outline);
-      background: var(--surface-variant); color: var(--text);
-      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .mx-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-    /* Visual 6: Sealed State Live Phone Preview */
-    .mini-phone {
-      background: var(--surface); border: 2px solid var(--outline); border-radius: 16px;
-      padding: 14px; min-height: 116px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
-    }
-    .shimmer-line {
-      height: 14px; border-radius: 7px;
-      background: linear-gradient(90deg, var(--surface-variant) 25%, var(--outline) 50%, var(--surface-variant) 75%);
-      background-size: 200% 100%; animation: shimmer 1.2s infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-    .mini-list-item {
-      padding: 7px 10px; border-radius: 9px; background: var(--surface-variant);
-      font-size: 12.5px; font-weight: 600; display: flex; justify-content: space-between;
-    }
-    .when-branch-line {
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; padding: 4px 8px;
-      border-radius: 6px; color: var(--code-text); opacity: 0.48; transition: 0.15s;
-    }
-    .when-branch-line.active {
-      opacity: 1; background: rgba(167, 139, 250, 0.22); border-left: 3px solid #a78bfa; font-weight: 600;
-    }
-
-    /* Visual 7: Coroutine Gantt Timeline */
-    .gantt-wrap { display: flex; flex-direction: column; gap: 8px; }
-    .gantt-row { display: flex; align-items: center; gap: 8px; }
-    .gantt-lbl { width: 64px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
-    .gantt-track {
-      flex: 1; height: 22px; background: var(--surface); border: 1px solid var(--outline);
-      border-radius: 8px; position: relative; overflow: hidden;
-    }
-    .gantt-bar {
-      position: absolute; top: 2px; bottom: 2px; border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 10.5px; font-weight: 700; color: #fff;
-      transition: width 0.08s linear;
-    }
-    .gantt-bar.task-a { background: var(--primary); }
-    .gantt-bar.task-b { background: var(--tertiary); }
-    .gantt-bar.canceled { background: var(--err-fg) !important; }
-    .gantt-axis {
-      display: flex; justify-content: space-between; padding-left: 72px;
-      font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--text-secondary);
-    }
-
-    /* Form Controls */
-    .input-field {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--outline);
-      background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit; outline: none;
-    }
-    .input-field:focus { border-color: var(--primary); }
-    .input-field:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .switch-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 600; }
-    .switch { position: relative; width: 44px; height: 24px; display: inline-block; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; inset: 0; background: var(--outline); border-radius: 999px; cursor: pointer; transition: 0.2s; }
-    .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
-    .switch input:checked + .slider { background: var(--err-fg); }
-    .switch input:checked + .slider::before { transform: translateX(20px); }
-
-    .btn-row { display: flex; gap: 8px; }
-    .btn {
-      flex: 1; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer; border: 1px solid transparent; transition: 0.15s;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-tonal { background: var(--primary-container); color: var(--on-primary-container); }
-    .btn-outline { background: transparent; border-color: var(--outline); color: var(--text); }
-    .btn:hover:not(:disabled) { filter: brightness(0.95); }
-
-    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-chip {
-      padding: 6px 12px; border-radius: 10px; border: 1px solid var(--outline);
-      background: var(--bg); color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer;
-    }
-    .filter-chip.selected { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); }
-
-    .result-row {
-      background: color-mix(in srgb, var(--surface-variant) 65%, transparent);
-      border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .result-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .result-expr { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--primary); word-break: break-all; }
-    .result-val { font-size: 13px; color: var(--text); white-space: pre-line; word-break: break-word; }
-
-    /* Code Block */
-    .code-block {
-      background: var(--code-bg); border: 1px solid var(--code-border);
-      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .lang-badge { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
-    .lang-kotlin { background: rgba(167, 139, 250, 0.18); color: #a78bfa; }
-    .lang-java { background: rgba(255, 140, 112, 0.18); color: #ff8c70; }
-    .code-block pre {
-      font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.6;
-      color: var(--code-text); overflow-x: auto; white-space: pre;
+      color: #fdba74;
     }
     .tok-kw { color: var(--code-kw); }
     .tok-str { color: var(--code-str); }
@@ -506,234 +400,242 @@
     .tok-type { color: var(--code-type); }
     .tok-num { color: var(--code-num); }
 
-    /* Compare & Bridge Tabs */
-    .compare-matrix {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding: 12px; background: var(--surface); border: 1px solid var(--outline); border-radius: 16px;
+    /* Interactive Controls */
+    .stage {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .matrix-cell { border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
-    .jump-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border-radius: 10px;
-      background: var(--surface-variant); color: var(--text); border: none; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    .input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 14px; outline: none; font-family: inherit;
     }
-    .bridge-map {
-      background: color-mix(in srgb, var(--surface-variant) 65%, transparent);
-      border-radius: 10px; padding: 10px; font-family: "JetBrains Mono", monospace; font-size: 12px;
-      display: flex; flex-direction: column; gap: 4px;
+    .input:focus { border-color: var(--primary); }
+    .input:disabled { opacity: 0.45; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: 0.15s;
     }
-    .bridge-java { color: var(--text-secondary); }
-    .bridge-kt { color: var(--primary); font-weight: 500; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-text); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn:hover:not(:disabled) { filter: brightness(0.95); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-text); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-err { background: var(--err-soft); color: var(--err); }
+    .pill-kt { background: var(--primary-soft); color: var(--primary-text); }
+    .pill-java { background: var(--java-soft); color: var(--java); }
+
+    .switch-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 600; }
+    .switch { position: relative; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: var(--border); border-radius: 999px; cursor: pointer; transition: 0.2s; }
+    .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: var(--err); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Visual Widgets */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .mini-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mini-box.danger { border-color: var(--err); background: color-mix(in srgb, var(--err-soft) 45%, var(--surface)); }
+    .mini-box.highlight { border-color: var(--primary); }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* Progress & Bar Charts */
+    .bar-track {
+      width: 100%; height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s cubic-bezier(.2,.8,.2,1); }
+    .bar-kt { background: linear-gradient(90deg, #6c47ff, #9d7dff); }
+    .bar-java { background: linear-gradient(90deg, #ea580c, #fb923c); }
+    .bar-teal { background: linear-gradient(90deg, #0d9488, #2dd4bf); }
+
+    /* SVG Donut */
+    .donut-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: flex; align-items: center; gap: 16px;
+    }
+    .donut-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+    .donut-center {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 15px; font-weight: 800; color: var(--text);
+    }
+
+    /* Gantt */
+    .gantt-row { display: flex; align-items: center; gap: 10px; }
+    .gantt-track {
+      flex: 1; height: 26px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; position: relative; overflow: hidden;
+    }
+    .gantt-bar {
+      position: absolute; top: 3px; bottom: 3px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #fff;
+    }
+
+    /* Matrix */
+    .matrix { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 6px; }
+    .mx-h { font-size: 11.5px; font-weight: 700; color: var(--text-2); display: grid; place-items: center; text-align: center; }
+    .mx-c {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    }
+
+    /* Shimmer */
+    .shimmer {
+      height: 14px; border-radius: 7px;
+      background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+      background-size: 200% 100%; animation: sh 1.2s infinite;
+    }
+    @keyframes sh { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Playground Quiz & Race */
+    .quiz-option {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--text);
+      cursor: pointer; transition: 0.15s;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+    .quiz-option.wrong { border-color: var(--err); background: var(--err-soft); color: var(--err); }
+
+    .race-chain { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .race-node {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--surface); font-family: "JetBrains Mono", monospace; font-size: 12px;
+      font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .race-node.is-null { border-color: var(--err); background: var(--err-soft); color: var(--err); }
+    .race-node.passed { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
 
     /* Footer */
-    .app-footer {
-      margin-top: 6px; background: var(--surface); border: 1px solid var(--outline);
-      border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      font-size: 12.5px;
+      color: var(--text-2);
     }
-    .footer-top { display: flex; align-items: center; justify-content: space-between; }
-    .footer-brand { font-size: 13px; font-weight: 700; }
-    .footer-ver { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-variant); color: var(--text-secondary); font-weight: 600; }
-    .footer-desc { font-size: 12px; color: var(--text-secondary); }
-    .footer-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--text-secondary); }
-    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-    .footer-gh { font-size: 12px; color: var(--primary); text-decoration: none; font-weight: 600; align-self: flex-start; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: sticky; bottom: 0; z-index: 30; background: var(--surface);
-      border-top: 1px solid var(--outline); display: grid; grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .nav-item {
-      border: none; background: none; color: var(--text-secondary);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 6px 4px; cursor: pointer; font-size: 11.5px; font-weight: 600;
-    }
-    .nav-pill { width: 52px; height: 28px; border-radius: 999px; display: grid; place-items: center; transition: 0.15s; }
-    .nav-item.active { color: var(--primary); font-weight: 700; }
-    .nav-item.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(10, 13, 22, 0.55);
-      backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center;
-      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.16s ease;
-    }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal-card {
-      width: 100%; max-width: 440px; max-height: 86dvh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--outline); border-radius: 20px;
-      padding: 18px; box-shadow: var(--shadow-modal); display: flex; flex-direction: column; gap: 12px;
-      transform: scale(0.96); transition: transform 0.16s ease;
-    }
-    .modal-backdrop.open .modal-card { transform: scale(1); }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .modal-title-wrap { display: flex; align-items: center; gap: 8px; }
-    .modal-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--secondary-container); color: var(--on-secondary-container); display: grid; place-items: center; }
-    .modal-title { font-size: 15.5px; font-weight: 700; }
-    .modal-summary { background: color-mix(in srgb, var(--surface-variant) 70%, transparent); border-radius: 12px; padding: 12px; font-size: 13.5px; color: var(--text); }
-
+    .footer a { color: var(--primary-text); text-decoration: none; font-weight: 600; }
+    .footer a:hover { text-decoration: underline; }
     input[type="range"] { width: 100%; accent-color: var(--primary); }
   </style>
 </head>
 <body>
-  <div class="app-shell" id="app"></div>
-  <div class="modal-backdrop" id="tipModal" role="dialog" aria-modal="true">
-    <div class="modal-card" id="tipModalCard"></div>
-  </div>
+  <div id="root"></div>
 
   <script>
-    const TIPS = {
-      headerOverview: {
-        title: "Android: Java vs Kotlin 핵심 차이",
-        diffSummary: "Kotlin은 Null 안전성, data class, 확장·스코프 함수, 코루틴과 Compose로 Java 안드로이드 대비 코드량을 크게 줄이고 런타임 오류를 예방합니다.",
-        kotlinCode: `data class User(val name: String)\nval label = user?.name ?: "게스트"\nText(text = label)`,
-        javaCode: `TextView tv = findViewById(R.id.tvName);\nString label = (user != null && user.getName() != null)\n    ? user.getName() : "게스트";\ntv.setText(label);`,
+    /* ---------------- DATA ---------------- */
+    const TOPICS = [
+      {
+        id: "null-safety",
+        title: "Null 안전성",
+        level: "beginner",
+        levelLabel: "초급",
+        icon: "🛡️",
+        pro: "컴파일 시점에 null 위험을 차단해 런타임 NPE를 대폭 줄입니다.",
+        con: "Java 라이브러리와 섞어 쓸 때 플랫폼 타입(String!)은 여전히 주의가 필요합니다.",
+        ktCode: `val name: String? = getInput()\n\n// 1. 안전 호출 (null이면 건너뜀)\nval len: Int? = name?.length\n\n// 2. 엘비스 연산자 (기본값 지정)\nval safeLen: Int = name?.length ?: 0\n\n// 3. null 아닐 때만 실행\nname?.let { println("[$it]") }`,
+        javaCode: `String name = getInput();\n\n// 매번 수동 null 체크 필요\nInteger len = (name != null) ? name.length() : null;\n\nint safeLen = (name != null) ? name.length() : 0;\n\nif (name != null) {\n    System.out.println("[" + name + "]");\n}`,
       },
-      tierBeginner: {
-        title: "초급 핵심: 안전한 기본 문법",
-        diffSummary: "컴파일러가 null을 검사하고, data class가 getter/equals/copy를 자동 생성합니다.",
-        kotlinCode: `data class User(val name: String?)\nval display = user.name ?: "익명"`,
-        javaCode: `String display = (user.getName() != null) ? user.getName() : "익명";`,
+      {
+        id: "data-class",
+        title: "Data Class",
+        level: "beginner",
+        levelLabel: "초급",
+        icon: "📦",
+        pro: "1줄로 getter·equals·hashCode·toString·copy()까지 자동 생성합니다.",
+        con: "상속(open/abstract)이 제한되며, 바이트코드 메서드가 자동 추가됩니다.",
+        ktCode: `data class User(\n    val name: String,\n    val level: Int,\n    val role: String = "Android",\n)\n\nval next = user.copy(level = user.level + 1)\nval (name, level) = next // 구조 분해`,
+        javaCode: `public final class User {\n    private final String name;\n    private final int level;\n    private final String role;\n\n    public User(String name, int level, String role) { ... }\n    public String getName() { return name; }\n    public int getLevel() { return level; }\n    @Override public boolean equals(Object o) { ... }\n    @Override public int hashCode() { ... }\n    @Override public String toString() { ... }\n}`,
       },
-      tierIntermediate: {
-        title: "중급 핵심: 함수형 & 확장",
-        diffSummary: "컬렉션 연산, 확장 함수, 스코프 함수(let/apply)를 조합해 임시 변수와 중첩 코드를 크게 줄입니다.",
-        kotlinCode: `items.filter { it.active }\n    .map { it.price.toWon() }\n    .also { println(it) }`,
-        javaCode: `List<String> out = items.stream()\n    .filter(Item::isActive)\n    .map(i -> PriceUtils.toWon(i.getPrice()))\n    .collect(Collectors.toList());`,
+      {
+        id: "collections",
+        title: "컬렉션 연산",
+        level: "intermediate",
+        levelLabel: "중급",
+        icon: "🔎",
+        pro: "stream()/collect() 없이 직관적인 체이닝으로 필터·그룹핑을 끝냅니다.",
+        con: "대용량 리스트는 단계마다 중간 리스트가 생기므로 asSequence()를 써야 합니다.",
+        ktCode: `val result = tasks\n    .filter { it.priority >= 3 }\n    .map { it.title }\n\nval byTag = tasks.groupBy { it.tag }`,
+        javaCode: `List<String> result = tasks.stream()\n    .filter(t -> t.getPriority() >= 3)\n    .map(Task::getTitle)\n    .collect(Collectors.toList());\n\nMap<String, List<Task>> byTag = tasks.stream()\n    .collect(Collectors.groupingBy(Task::getTag));`,
       },
-      tierAdvanced: {
-        title: "고급 핵심: 상태 설계 & 코루틴",
-        diffSummary: "상태 누락은 컴파일러가 잡고, 비동기 취소와 스레드 전환은 코루틴이 맡습니다.",
-        kotlinCode: `val state: UiState = fetchData() // suspend\nwhen (state) {\n    is UiState.Success -> show(state.data)\n    is UiState.Error -> showError(state.msg)\n}`,
-        javaCode: `executor.execute(() -> {\n    mainHandler.post(() -> handleResult(res));\n});`,
+      {
+        id: "extensions",
+        title: "확장 함수",
+        level: "intermediate",
+        levelLabel: "중급",
+        icon: "🧩",
+        pro: "*Utils 정적 클래스 없이 String·Int 같은 기존 타입에 자연스럽게 메서드를 붙입니다.",
+        con: "남용하면 함수 출처를 추적하기 어렵고, 정적 디스패치라 오버라이딩이 안 됩니다.",
+        ktCode: `fun String.isEmail() = contains("@") && contains(".")\nfun Int.toWon() = String.format("%,d원", this)\n\nval ok = "dev@kotlin.org".isEmail()\nval price = 24500.toWon() // "24,500원"`,
+        javaCode: `// 별도 유틸 클래스로 정적 호출해야 함\nboolean ok = StringUtils.isEmail("dev@kotlin.org");\nString price = PriceUtils.toWon(24500);`,
       },
-      nullOverview: {
-        title: "Null 안전성: 컴파일 타임 검사",
-        diffSummary: "Kotlin은 타입 자체에 null 허용 여부(String vs String?)를 구분해 NPE를 컴파일 시점에 막습니다.",
-        kotlinCode: `val name: String? = null\nval len = name?.length ?: 0`,
-        javaCode: `String name = null;\nint len = (name != null) ? name.length() : 0;`,
+      {
+        id: "scope-functions",
+        title: "스코프 함수",
+        level: "intermediate",
+        levelLabel: "중급",
+        icon: "✨",
+        pro: "표준 let·apply·run·also는 inline 컴파일되어 객체 할당 0건으로 코드를 줄입니다.",
+        con: "중첩해서 쓰면 it/this가 헷갈려 오히려 가독성이 떨어질 수 있습니다.",
+        ktCode: `// 객체 초기화는 apply (this, 객체 자신 반환)\nval intent = Intent(ctx, Detail::class.java).apply {\n    putExtra("id", 42)\n}\n\n// null 안전 변환은 ?.let (it, 람다 결과 반환)\nval upper = text?.let { it.trim().uppercase() }`,
+        javaCode: `Intent intent = new Intent(ctx, Detail.class);\nintent.putExtra("id", 42);\n\nString upper = null;\nif (text != null) {\n    upper = text.trim().toUpperCase();\n}`,
       },
-      nullSafe: {
-        title: "안전 호출 (?.) vs if (x != null)",
-        diffSummary: "null이면 호출을 건너뛰고 null을 반환해 중첩 if문을 없앱니다.",
-        kotlinCode: `val len: Int? = input?.length`,
-        javaCode: `Integer len = (input != null) ? input.length() : null;`,
+      {
+        id: "sealed-state",
+        title: "Sealed & when",
+        level: "advanced",
+        levelLabel: "고급",
+        icon: "🌿",
+        pro: "컴파일러가 모든 UI 상태 분기를 강제 검사하고, 자동 스마트 캐스트합니다.",
+        con: "하위 타입이 같은 패키지에 제한되어 외부 모듈에서 임의 확장이 어렵습니다.",
+        ktCode: `sealed interface LoadState {\n    data object Idle : LoadState\n    data object Loading : LoadState\n    data class Success(val items: List<String>) : LoadState\n    data class Error(val code: Int) : LoadState\n}\n\nwhen (state) {\n    LoadState.Idle -> IdleView()\n    LoadState.Loading -> Shimmer()\n    is LoadState.Success -> ListView(state.items)\n    is LoadState.Error -> ErrorView(state.code)\n}`,
+        javaCode: `if (state instanceof Loading) {\n    showShimmer();\n} else if (state instanceof Success) {\n    Success s = (Success) state; // 직접 캐스팅 필요\n    showList(s.getItems());\n} else if (state instanceof Error) {\n    Error e = (Error) state;\n    showError(e.getCode());\n}`,
       },
-      nullElvis: {
-        title: "엘비스 연산자 (?:) vs 삼항 연산자",
-        diffSummary: "왼쪽 식이 null일 때 쓸 기본값을 한 줄로 지정합니다.",
-        kotlinCode: `val len = input?.length ?: 0`,
-        javaCode: `int len = (input != null) ? input.length() : 0;`,
+      {
+        id: "coroutines",
+        title: "코루틴 기초",
+        level: "advanced",
+        levelLabel: "고급",
+        icon: "⚡",
+        pro: "수 KB 경량 동시성 + 구조적 취소로 콜백 지옥과 메모리 누수를 막습니다.",
+        con: "CancellationException 처리와 Dispatcher 전환 규칙을 정확히 이해해야 합니다.",
+        ktCode: `coroutineScope {\n    val profile = async { fetchProfile() } // 700ms\n    val alerts  = async { fetchAlerts() }  // 700ms\n    // 동시 실행 → 총 ~700ms\n    render(profile.await(), alerts.await())\n}`,
+        javaCode: `CompletableFuture<Profile> p =\n    CompletableFuture.supplyAsync(this::fetchProfile);\nCompletableFuture<Alerts> a =\n    CompletableFuture.supplyAsync(this::fetchAlerts);\np.thenCombine(a, (pr, al) -> render(pr, al)).join();`,
       },
-      nullLet: {
-        title: "?.let 블록 vs null 체크 후 실행",
-        diffSummary: "null이 아닐 때만 블록이 실행되며, 블록 안에서는 non-null it으로 안전하게 씁니다.",
-        kotlinCode: `input?.let { "[$it]" }`,
-        javaCode: `String res = null;\nif (input != null) { res = "[" + input + "]"; }`,
-      },
-      nullBang: {
-        title: "!! 단언 연산자",
-        diffSummary: "Java처럼 강제로 접근합니다. null이면 즉시 NullPointerException이 발생합니다.",
-        kotlinCode: `val len = input!!.length // null이면 NPE`,
-        javaCode: `int len = input.length(); // 기본 동작이 NPE 위험`,
-      },
-      dataOverview: {
-        title: "data class vs Java POJO",
-        diffSummary: "data class 한 줄이면 getter, equals, hashCode, toString, copy까지 컴파일러가 자동 생성합니다.",
-        kotlinCode: `data class UserProfile(val name: String, val level: Int, val role: String)`,
-        javaCode: `public final class UserProfile {\n    private final String name;\n    private final int level;\n    // 생성자, getter, equals, hashCode, toString 40줄+ 직접 작성\n}`,
-      },
-      dataCopy: {
-        title: "불변 객체 copy() vs 새 객체 생성",
-        diffSummary: "원본을 수정하지 않고 바꾸고 싶은 프로퍼티만 지정해 새 인스턴스를 만듭니다.",
-        kotlinCode: `val next = user.copy(level = user.level + 1)`,
-        javaCode: `UserProfile next = new UserProfile(user.getName(), user.getLevel() + 1, user.getRole());`,
-      },
-      dataEquals: {
-        title: "== 값 비교 vs Java equals()",
-        diffSummary: "Kotlin의 ==는 내부적으로 equals()를 호출합니다. 참조 주소 비교는 ===를 씁니다.",
-        kotlinCode: `val sameValue = (origin == copied) // true\nval sameRef = (origin === copied)  // false`,
-        javaCode: `boolean sameValue = origin.equals(copied); // true\nboolean sameRef = (origin == copied);      // false`,
-      },
-      colOverview: {
-        title: "Kotlin 컬렉션 vs Java Stream",
-        diffSummary: "Kotlin은 stream()이나 collect() 없이 List에서 바로 filter/map/groupBy를 체이닝합니다.",
-        kotlinCode: `tasks.filter { it.priority >= 3 }.map { it.title }`,
-        javaCode: `tasks.stream()\n    .filter(t -> t.getPriority() >= 3)\n    .map(Task::getTitle)\n    .collect(Collectors.toList());`,
-      },
-      colGroup: {
-        title: "groupBy 한 줄 vs Collectors.groupingBy",
-        diffSummary: "키를 뽑는 람다만 넘기면 Map<K, List<V>>로 즉시 묶어 줍니다.",
-        kotlinCode: `val byTag = tasks.groupBy { it.tag }`,
-        javaCode: `Map<String, List<Task>> byTag = tasks.stream()\n    .collect(Collectors.groupingBy(Task::getTag));`,
-      },
-      extOverview: {
-        title: "확장 함수 vs Java *Utils 정적 메서드",
-        diffSummary: "상속이나 유틸 클래스 없이 String·Int 같은 기존 타입에 메서드를 자연스럽게 덧붙입니다.",
-        kotlinCode: `fun String.isEmail(): Boolean = matches(EMAIL_REGEX)\nval ok = "dev@kotlin.org".isEmail()`,
-        javaCode: `boolean ok = StringUtils.isEmail("dev@kotlin.org");`,
-      },
-      extInt: {
-        title: "기본 타입(Int) 확장 함수",
-        diffSummary: "Java는 int에 메서드를 못 붙이지만, Kotlin은 24500.toWon()처럼 직접 호출합니다.",
-        kotlinCode: `fun Int.toWon(): String = String.format("%,d원", this)\nval price = 24500.toWon()`,
-        javaCode: `String price = PriceUtils.toWon(24500);`,
-      },
-      scopeOverview: {
-        title: "스코프 함수 5종 한눈에",
-        diffSummary: "'참조 방식(it vs this)'과 '반환값(결과 vs 자신)' 2가지 축으로 선택합니다.",
-        kotlinCode: `val user = User().apply { name = "Kim" }.also { println(it) }`,
-        javaCode: `User user = new User();\nuser.setName("Kim");\nSystem.out.println(user);`,
-      },
-      scopeApply: {
-        title: "apply vs Java Intent/객체 setter 나열",
-        diffSummary: "안드로이드에서 Intent·View 설정 시 변수명 반복을 없앱니다.",
-        kotlinCode: `val intent = Intent(ctx, Next::class.java).apply {\n    putExtra("id", 42)\n}`,
-        javaCode: `Intent intent = new Intent(ctx, Next.class);\nintent.putExtra("id", 42);`,
-      },
-      sealedOverview: {
-        title: "sealed + when vs Java instanceof",
-        diffSummary: "컴파일러가 모든 상태 분기를 검사하고, 분기 안에서 자동 스마트 캐스트합니다.",
-        kotlinCode: `when (state) {\n    LoadState.Idle -> ...\n    is LoadState.Success -> state.items\n    is LoadState.Error -> state.code\n} // else 불필요`,
-        javaCode: `if (state instanceof Success) {\n    Success s = (Success) state; // 직접 캐스팅 필요\n}`,
-      },
-      coroutineOverview: {
-        title: "코루틴 suspend vs Java 콜백/Executor",
-        diffSummary: "비동기 코드를 위에서 아래로 읽히게 쓰고, 화면 종료 시 자동 취소됩니다.",
-        kotlinCode: `scope.launch {\n    val user = fetchUser()\n    showUi(user)\n}`,
-        javaCode: `executor.execute(() -> {\n    User u = fetchUser();\n    mainHandler.post(() -> showUi(u));\n});`,
-      },
-      coroutineParallel: {
-        title: "async/await 병렬 실행 vs CompletableFuture",
-        diffSummary: "두 API를 동시에 호출해 소요 시간을 절반으로 줄입니다.",
-        kotlinCode: `coroutineScope {\n    val a = async { fetchA() } // 700ms\n    val b = async { fetchB() } // 700ms\n    a.await() + b.await()      // 총 ~700ms\n}`,
-        javaCode: `CompletableFuture.supplyAsync(this::fetchA)\n    .thenCombine(CompletableFuture.supplyAsync(this::fetchB), (x, y) -> x + y)\n    .join();`,
-      },
-    };
-
-    const LEVELS = [
-      { id: "beginner", label: "초급", shortFocus: "안전성·모델", headline: "NPE 차단 & 보일러플레이트 제거", diffFromJava: "Java의 반복적인 null 체크와 POJO 코드를 타입 시스템과 한 줄 선언으로 줄입니다.", tipKey: "tierBeginner", dotColor: "var(--on-primary-container)" },
-      { id: "intermediate", label: "중급", shortFocus: "함수형·표현력", headline: "유틸 클래스·for문 없는 간결한 체이닝", diffFromJava: "stream()/collect()나 *Utils 정적 메서드 없이 읽기 쉬운 함수형 파이프라인으로 표현합니다.", tipKey: "tierIntermediate", dotColor: "var(--on-tertiary-container)" },
-      { id: "advanced", label: "고급", shortFocus: "상태·비동기", headline: "컴파일러 상태 검증 & 콜백 없는 비동기", diffFromJava: "sealed로 UI 상태를 안전하게 분기하고, 코루틴으로 비동기 코드를 동기 코드처럼 작성합니다.", tipKey: "tierAdvanced", dotColor: "var(--on-secondary-container)" },
-    ];
-
-    const LESSONS = [
-      { id: "null-safety", title: "Null 안전성", subtitle: "NPE를 컴파일 시점에 막는 안전 파이프라인", level: "beginner", icon: "🛡️", javaShort: "if (x != null) ...", ktShort: "x?.length ?: 0", metric: "NPE 차단", tags: ["String?", "?.", "?:", "?.let"], overviewTip: "nullOverview" },
-      { id: "data-class", title: "Data Class", subtitle: "42줄 POJO를 1줄로 줄이고 copy()로 불변 갱신", level: "beginner", icon: "📦", javaShort: "POJO 42줄", ktShort: "data class 1줄", metric: "-97% 코드", tags: ["data class", "copy()", "== vs ==="], overviewTip: "dataOverview" },
-      { id: "collections", title: "컬렉션 연산", subtitle: "데이터가 filter·groupBy 파이프라인을 통과하는 시각화", level: "intermediate", icon: "🔎", javaShort: "stream().collect()", ktShort: ".filter { }.groupBy { }", metric: "체이닝 1줄", tags: ["filter", "map", "groupBy"], overviewTip: "colOverview" },
-      { id: "extensions", title: "확장 함수", subtitle: "*Utils 클래스 없이 기존 타입에 바로 메서드 추가", level: "intermediate", icon: "🧩", javaShort: "PriceUtils.toWon(n)", ktShort: "24500.toWon()", metric: "유틸 제거", tags: ["String.isEmail()", "Int.toWon()"], overviewTip: "extOverview" },
-      { id: "scope-functions", title: "스코프 함수", subtitle: "2×2 매트릭스(it/this × 결과/자신)로 한눈에 구분", level: "intermediate", icon: "✨", javaShort: "intent.put... 반복", ktShort: "Intent().apply { }", metric: "2×2 매트릭스", tags: ["let", "apply", "run", "also", "with"], overviewTip: "scopeOverview" },
-      { id: "sealed-state", title: "Sealed 상태 & when", subtitle: "실시간 UI 프리뷰 + 매칭 분기 하이라이트", level: "advanced", icon: "🌿", javaShort: "instanceof + 캐스팅", ktShort: "when (state)", metric: "else 불필요", tags: ["sealed", "when", "스마트 캐스트"], overviewTip: "sealedOverview" },
-      { id: "coroutines", title: "코루틴 기초", subtitle: "순차(1.4s) vs 병렬(0.7s) 실시간 타임라인 비교", level: "advanced", icon: "⚡", javaShort: "순차 1400ms", ktShort: "async 700ms", metric: "2× 빠름", tags: ["suspend", "async/await", "cancel"], overviewTip: "coroutineOverview" },
-    ];
-
-    const BRIDGE_ITEMS = [
-      { topic: "Null 체크", javaWay: "if (x != null) x.len() else 0", kotlinWay: "x?.length ?: 0", tipKey: "nullElvis" },
-      { topic: "모델 클래스", javaWay: "POJO + getter/equals/toString", kotlinWay: "data class User(val name: String)", tipKey: "dataOverview" },
-      { topic: "유틸 메서드", javaWay: "StringUtils.isEmail(str)", kotlinWay: "str.isEmail()", tipKey: "extOverview" },
-      { topic: "객체 초기화", javaWay: "intent.putExtra(...) 반복", kotlinWay: "Intent(...).apply { putExtra(...) }", tipKey: "scopeApply" },
-      { topic: "비동기 처리", javaWay: "Executor + Handler 콜백", kotlinWay: "suspend fun + launch / async", tipKey: "coroutineOverview" },
     ];
 
     const SAMPLE_TASKS = [
@@ -744,19 +646,61 @@
       { title: "단위 테스트", tag: "테스트", priority: 4 },
     ];
 
-    const SCOPE_META = {
-      let: { receiver: "it", ret: "람다 결과", use: "null이 아닐 때 값 변환", tipKey: "nullLet" },
-      apply: { receiver: "this", ret: "객체 자신", use: "객체 생성·초기화 (Intent/View 설정)", tipKey: "scopeApply" },
-      run: { receiver: "this", ret: "람다 결과", use: "객체 설정 + 최종 결과 계산", tipKey: "scopeOverview" },
-      also: { receiver: "it", ret: "객체 자신", use: "중간 로그 출력·검증 등 부가 작업", tipKey: "scopeOverview" },
-      with: { receiver: "this", ret: "람다 결과", use: "이미 있는 non-null 객체의 여러 메서드 호출", tipKey: "scopeOverview" },
-    };
+    const QUIZ_QUESTIONS = [
+      {
+        title: "Null 체크 후 기본값 반환",
+        java: `int len;\nif (name != null) {\n    len = name.length();\n} else {\n    len = 0;\n}`,
+        options: [
+          `val len = name?.length ?: 0`,
+          `val len = name!!.length || 0`,
+          `val len = name.length ? 0`,
+        ],
+        answer: 0,
+        explain: "안전 호출(?.)과 엘비스 연산자(?:)를 조합해 한 줄로 처리합니다.",
+      },
+      {
+        title: "값 비교·복사가 가능한 모델 클래스",
+        java: `public final class Item {\n    private final String name;\n    // 생성자, getter, equals, hashCode, toString...\n}`,
+        options: [
+          `class Item(name: String)`,
+          `data class Item(val name: String)`,
+          `object Item(val name: String)`,
+        ],
+        answer: 1,
+        explain: "data class는 equals, hashCode, toString, copy를 컴파일러가 자동 생성합니다.",
+      },
+      {
+        title: "안드로이드 Intent 깔끔하게 초기화",
+        java: `Intent intent = new Intent(ctx, Next.class);\nintent.putExtra("id", 7);\nintent.addFlags(FLAG_SINGLE_TOP);`,
+        options: [
+          `Intent(ctx, Next::class.java).let { putExtra("id", 7) }`,
+          `Intent(ctx, Next::class.java).apply { putExtra("id", 7); addFlags(FLAG_SINGLE_TOP) }`,
+          `Intent(ctx, Next::class.java).also { addFlags(FLAG_SINGLE_TOP) }`,
+        ],
+        answer: 1,
+        explain: "apply는 this로 프로퍼티/메서드를 설정하고 객체 자신을 그대로 반환합니다.",
+      },
+      {
+        title: "두 비동기 API를 동시에 호출해서 합치기",
+        java: `CompletableFuture.supplyAsync(this::apiA)\n    .thenCombine(CompletableFuture.supplyAsync(this::apiB), Pair::new)`,
+        options: [
+          `val a = launch { apiA() }; val b = launch { apiB() }`,
+          `val a = async { apiA() }; val b = async { apiB() }; Pair(a.await(), b.await())`,
+          `runBlocking { apiA(); apiB() }`,
+        ],
+        answer: 1,
+        explain: "async는 Deferred 결과를 반환하며 await()로 두 병렬 작업 결과를 합칩니다.",
+      },
+    ];
 
+    /* ---------------- STATE ---------------- */
     const state = {
       theme: localStorage.getItem("kt_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
-      tab: "home",
-      activeLessonId: null,
-      selectedLevel: null,
+      navTab: "lab", // lab | perf | arcade
+      topicId: "null-safety",
+      codeView: "split", // kotlin | java | split
+      copied: false,
+      // Practice states
       nullText: "kotlin",
       nullIsNull: false,
       dcName: "민수",
@@ -769,871 +713,752 @@
       scopeInput: "  kotlin  ",
       sealedState: "Success",
       coRunning: false,
-      coMode: null, // 'seq' | 'par'
       coCanceled: false,
-      coAStart: 0,
-      coAWidth: 0,
-      coBStart: 0,
-      coBWidth: 0,
+      coAStart: 0, coAWidth: 0,
+      coBStart: 0, coBWidth: 0,
       coElapsed: "-",
-      coStatus: "버튼을 눌러 순차 실행(1.4s)과 병렬 실행(0.7s)의 타임라인 차이를 눈으로 확인해 보세요.",
+      coStatus: "순차(1.4s)와 병렬(0.7s) 버튼을 눌러 타임라인 차이를 비교해 보세요.",
       coRaf: null,
+      // Perf live benchmark simulator
+      benchRunning: false,
+      benchJavaPct: 0,
+      benchKtPct: 0,
+      benchDone: false,
+      benchRaf: null,
+      // Arcade states
+      quizIdx: 0,
+      quizSelected: null,
+      quizScore: 0,
+      raceNulls: [false, false, true, false, false], // 5 nodes
+      raceStep: -1,
+      raceRunning: false,
+      raceResult: null,
     };
 
+    /* ---------------- HELPERS ---------------- */
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
       localStorage.setItem("kt_theme", state.theme);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function highlightCode(code) {
-      const escaped = escapeHtml(code);
-      const tokenRe = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:val|var|fun|data|class|object|sealed|interface|enum|when|if|else|return|null|true|false|suspend|async|await|launch|try|catch|final|public|private|static|void|new|boolean|int|this|is|in|it)\b|\b[A-Z][A-Za-z0-9_]*\b|\b\d+\b)/g;
-      const keywords = new Set(["val","var","fun","data","class","object","sealed","interface","enum","when","if","else","return","null","true","false","suspend","async","await","launch","try","catch","final","public","private","static","void","new","boolean","int","this","is","in","it"]);
-      return escaped.replace(tokenRe, (tok) => {
-        if (tok.startsWith("//")) return `<span class="tok-cmt">${tok}</span>`;
-        if (tok.startsWith('"')) return `<span class="tok-str">${tok}</span>`;
-        if (keywords.has(tok)) return `<span class="tok-kw">${tok}</span>`;
-        if (/^\d+$/.test(tok)) return `<span class="tok-num">${tok}</span>`;
-        if (/^[A-Z]/.test(tok)) return `<span class="tok-type">${tok}</span>`;
-        return tok;
+    function highlight(code) {
+      const tokenRe = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:val|var|fun|data|class|object|sealed|interface|enum|when|if|else|return|null|true|false|suspend|async|await|launch|try|catch|final|public|private|static|void|new|boolean|int|this|is|in|it|Override)\b|\b[A-Z][A-Za-z0-9_]*\b|\b\d+\b)/g;
+      const kws = new Set(["val","var","fun","data","class","object","sealed","interface","enum","when","if","else","return","null","true","false","suspend","async","await","launch","try","catch","final","public","private","static","void","new","boolean","int","this","is","in","it","Override"]);
+      return esc(code).replace(tokenRe, (t) => {
+        if (t.startsWith("//")) return `<span class="tok-cmt">${t}</span>`;
+        if (t.startsWith('"')) return `<span class="tok-str">${t}</span>`;
+        if (kws.has(t)) return `<span class="tok-kw">${t}</span>`;
+        if (/^\d+$/.test(t)) return `<span class="tok-num">${t}</span>`;
+        if (/^[A-Z]/.test(t)) return `<span class="tok-type">${t}</span>`;
+        return t;
       });
     }
 
-    function renderCodeBlock(code, lang) {
-      const isKt = lang === "Kotlin";
-      return `<div class="code-block"><span class="lang-badge ${isKt ? "lang-kotlin" : "lang-java"}">${lang}</span><pre>${highlightCode(code)}</pre></div>`;
-    }
-
-    function renderJavaChip(tipKey, label = "Java 비교") {
-      return `<button type="button" class="java-chip" data-tip="${tipKey}">⇄ ${label}</button>`;
-    }
-
-    function openTip(tipKey) {
-      const tip = TIPS[tipKey];
-      if (!tip) return;
-      const modal = document.getElementById("tipModal");
-      document.getElementById("tipModalCard").innerHTML = `
-        <div class="modal-head">
-          <div class="modal-title-wrap">
-            <div class="modal-icon">⇄</div>
-            <div class="modal-title">${escapeHtml(tip.title)}</div>
-          </div>
-          <button type="button" class="icon-btn" id="closeTipBtn" aria-label="닫기">✕</button>
-        </div>
-        <div class="modal-summary">${escapeHtml(tip.diffSummary)}</div>
-        ${renderCodeBlock(tip.kotlinCode, "Kotlin")}
-        ${renderCodeBlock(tip.javaCode, "Java")}
-      `;
-      modal.classList.add("open");
-      document.getElementById("closeTipBtn").onclick = closeTip;
-    }
-
-    function closeTip() { document.getElementById("tipModal").classList.remove("open"); }
-    document.getElementById("tipModal").addEventListener("click", (e) => { if (e.target.id === "tipModal") closeTip(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTip(); });
-
-    function renderFooter() {
+    function renderInfoTip(pro, con) {
       return `
-        <footer class="app-footer">
-          <div class="footer-top">
-            <span class="footer-brand">Kotlin Tutorial · Visual Lab</span>
-            <span class="footer-ver">v2.2</span>
-          </div>
-          <p class="footer-desc">Java에서 Kotlin으로 넘어갈 때 꼭 필요한 7가지 핵심을 시각적으로 체험합니다.</p>
-          <div class="footer-legend">
-            ${LEVELS.map(l => `<span class="legend-item"><span class="dot" style="background:${l.dotColor}"></span>${l.label}: ${l.shortFocus}</span>`).join("")}
-          </div>
-          <a class="footer-gh" href="https://github.com/92hoy/kotlin_tutorial" target="_blank" rel="noopener">GitHub 저장소 보기 →</a>
-        </footer>
+        <span class="info-tip" tabindex="0" aria-label="Java 대비 장단점">i
+          <span class="tip-bubble">
+            <div class="tip-row"><span class="tip-dot tip-pro"></span><div><span class="tip-lbl">Kotlin 장점</span>${esc(pro)}</div></div>
+            <div class="tip-row"><span class="tip-dot tip-con"></span><div><span class="tip-lbl">주의점</span>${esc(con)}</div></div>
+          </span>
+        </span>
       `;
     }
 
-    function renderHeader() {
-      if (state.activeLessonId) {
-        const lesson = LESSONS.find(l => l.id === state.activeLessonId);
-        return `
-          <header class="top-header">
-            <div class="brand">
-              <button type="button" class="icon-btn" id="backBtn" aria-label="뒤로">←</button>
-              <div>
-                <div class="brand-title">${escapeHtml(lesson.title)}</div>
-                <div class="brand-sub">${LEVELS.find(lv => lv.id === lesson.level).label} 비주얼 실습</div>
-              </div>
-            </div>
-            <div class="header-actions">
-              ${renderJavaChip(lesson.overviewTip, "Java 비교")}
-              <button type="button" class="icon-btn" id="themeBtn" title="테마 전환">${state.theme === "dark" ? "☀️" : "🌙"}</button>
-            </div>
-          </header>
+    function renderCodeLines(code, hlLine = -1) {
+      return code.split("\n").map((line, i) => `
+        <div class="code-line ${i === hlLine ? "hl" : ""}">
+          <span class="ln">${i + 1}</span>
+          <span>${highlight(line) || " "}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderCodePanel(topic, hlLine = -1) {
+      const v = state.codeView;
+      let bodyHtml = "";
+      if (v === "kotlin") {
+        bodyHtml = renderCodeLines(topic.ktCode, hlLine);
+      } else if (v === "java") {
+        bodyHtml = renderCodeLines(topic.javaCode);
+      } else {
+        bodyHtml = `
+          <div style="font-size:11px;font-weight:700;color:#c4b5fd;margin-bottom:6px;">● Kotlin</div>
+          ${renderCodeLines(topic.ktCode, hlLine)}
+          <div class="code-divider">● Java (동일 기능)</div>
+          ${renderCodeLines(topic.javaCode)}
         `;
       }
       return `
-        <header class="top-header">
-          <div class="brand">
-            <div class="brand-logo">K</div>
-            <div>
-              <div class="brand-title">Kotlin Tutorial</div>
-              <div class="brand-sub">Visual Java → Kotlin Lab</div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <div class="code-lang-tabs">
+              <button type="button" class="code-lang-btn ${v === "split" ? "active-split" : ""}" data-cview="split">함께 비교</button>
+              <button type="button" class="code-lang-btn ${v === "kotlin" ? "active-kt" : ""}" data-cview="kotlin">Kotlin</button>
+              <button type="button" class="code-lang-btn ${v === "java" ? "active-java" : ""}" data-cview="java">Java</button>
             </div>
+            <button type="button" class="copy-btn" id="copyCodeBtn">${state.copied ? "✓ 복사됨" : "코드 복사"}</button>
           </div>
-          <div class="header-actions">
-            ${renderJavaChip("headerOverview", "Java 비교")}
-            <button type="button" class="icon-btn" id="themeBtn" title="테마 전환">${state.theme === "dark" ? "☀️" : "🌙"}</button>
-          </div>
-        </header>
+          <div class="code-body">${bodyHtml}</div>
+        </div>
       `;
     }
 
-    function renderBottomNav() {
-      if (state.activeLessonId) return "";
-      const tabs = [
-        { id: "home", label: "실습", icon: "⌂" },
-        { id: "levels", label: "단계 비교", icon: "◫" },
-        { id: "bridge", label: "Java→Kt", icon: "⇄" },
-      ];
+    function renderDonut(pct, color, label, sub) {
+      const r = 28;
+      const c = 2 * Math.PI * r;
+      const offset = c * (1 - pct / 100);
       return `
-        <nav class="bottom-nav">
-          ${tabs.map(t => `
-            <button type="button" class="nav-item ${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">
-              <span class="nav-pill">${t.icon}</span>
-              <span>${t.label}</span>
-            </button>
-          `).join("")}
-        </nav>
-      `;
-    }
-
-    function renderHomeTab() {
-      const visible = state.selectedLevel ? LESSONS.filter(l => l.level === state.selectedLevel) : LESSONS;
-      const selMeta = LEVELS.find(l => l.id === state.selectedLevel);
-
-      return `
-        <section class="hero">
-          <div class="hero-top">
-            <span class="hero-pill">핵심 비주얼 실습 ${LESSONS.length}종</span>
-            <button type="button" class="hero-link-pill" data-tab="levels">초·중·고급 차이 →</button>
+        <div class="donut-card">
+          <div class="donut-wrap">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="7"></circle>
+              <circle cx="36" cy="36" r="${r}" fill="none" stroke="${color}" stroke-width="7"
+                stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+                stroke-linecap="round" transform="rotate(-90 36 36)"></circle>
+            </svg>
+            <div class="donut-center">${pct}%</div>
           </div>
-          <h1>눈으로 바로 보는<br/>Java vs Kotlin 차이</h1>
-          <p>텍스트 설명 대신 파이프라인·매트릭스·타임라인으로 Kotlin 핵심 문법의 차이를 바로 체험하세요.</p>
-          <div class="hero-kpis">
-            <div class="hero-kpi"><span class="hero-kpi-val">-97%</span><span class="hero-kpi-lbl">모델 코드량</span></div>
-            <div class="hero-kpi"><span class="hero-kpi-val">0%</span><span class="hero-kpi-lbl">컴파일 NPE</span></div>
-            <div class="hero-kpi"><span class="hero-kpi-val">2×</span><span class="hero-kpi-lbl">async 병렬</span></div>
+          <div>
+            <div style="font-size:14px;font-weight:700;">${label}</div>
+            <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${sub}</div>
           </div>
-        </section>
-
-        <section class="tier-strip">
-          ${LEVELS.map(lv => {
-            const count = LESSONS.filter(l => l.level === lv.id).length;
-            const active = state.selectedLevel === lv.id ? "active" : "";
-            return `
-              <button type="button" class="tier-card tier-${lv.id} ${active}" data-level="${lv.id}">
-                <div class="tier-card-top">
-                  <span class="tier-label">${lv.label}</span>
-                  <span class="tier-count">${count}개</span>
-                </div>
-                <span class="tier-focus">${lv.shortFocus}</span>
-              </button>
-            `;
-          }).join("")}
-        </section>
-
-        ${selMeta ? `
-          <div class="callout tier-${selMeta.id}">
-            <div class="callout-row">
-              <div class="callout-title">${selMeta.label} 포인트 · ${selMeta.headline}</div>
-              ${renderJavaChip(selMeta.tipKey, "코드 차이")}
-            </div>
-            <div class="callout-desc">${selMeta.diffFromJava}</div>
-            <button type="button" class="text-link-btn" id="resetFilterBtn">필터 해제하기</button>
-          </div>
-        ` : ""}
-
-        <div class="section-row">
-          <span class="section-title">${selMeta ? `${selMeta.label} 실습 (${visible.length})` : `전체 실습 (${visible.length})`}</span>
-          ${selMeta ? `<button type="button" class="text-link-btn" id="resetFilterBtn2">전체 보기</button>` : ""}
-        </div>
-
-        ${visible.map(lesson => {
-          const lv = LEVELS.find(x => x.id === lesson.level);
-          return `
-            <button type="button" class="card lesson-card" data-lesson="${lesson.id}">
-              <div class="lesson-top">
-                <div class="lesson-icon badge-${lesson.level}">${lesson.icon}</div>
-                <div class="lesson-body">
-                  <div class="lesson-title-row">
-                    <span class="lesson-title">${lesson.title}</span>
-                    <span class="level-pill badge-${lesson.level}">${lv.label}</span>
-                  </div>
-                  <div class="lesson-sub">${lesson.subtitle}</div>
-                </div>
-                <span style="color:var(--text-secondary);font-size:18px;">›</span>
-              </div>
-              <div class="impact-strip">
-                <div style="display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;">
-                  <span class="impact-java">${escapeHtml(lesson.javaShort)}</span>
-                  <span class="impact-arrow">→</span>
-                  <span class="impact-kt">${escapeHtml(lesson.ktShort)}</span>
-                </div>
-                <span class="impact-badge">${lesson.metric}</span>
-              </div>
-            </button>
-          `;
-        }).join("")}
-
-        ${renderFooter()}
-      `;
-    }
-
-    function renderLevelsTab() {
-      return `
-        <div>
-          <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">초급 · 중급 · 고급 기술 차이</h2>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">각 단계가 Java 안드로이드의 어떤 불편함을 해결하는지 한눈에 비교해 보세요.</p>
-        </div>
-        <div class="compare-matrix">
-          ${LEVELS.map(lv => `
-            <div class="matrix-cell badge-${lv.id}">
-              <strong style="font-size:13px;">${lv.label}</strong>
-              <span style="font-size:11.5px;color:var(--text);">${lv.shortFocus}</span>
-            </div>
-          `).join("")}
-        </div>
-        ${LEVELS.map(lv => {
-          const items = LESSONS.filter(l => l.level === lv.id);
-          return `
-            <div class="p-card">
-              <div class="p-card-head">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span class="level-pill badge-${lv.id}" style="padding:4px 10px;font-size:12px;">${lv.label}</span>
-                  <span style="font-size:12px;color:var(--text-secondary);">${lv.shortFocus}</span>
-                </div>
-                ${renderJavaChip(lv.tipKey, "코드 차이")}
-              </div>
-              <div class="p-card-title">${lv.headline}</div>
-              <div style="font-size:13.5px;color:var(--text-secondary);">${lv.diffFromJava}</div>
-              <div class="chip-group">
-                ${items.map(l => `<button type="button" class="jump-chip" data-lesson="${l.id}">${l.icon} ${l.title} →</button>`).join("")}
-              </div>
-            </div>
-          `;
-        }).join("")}
-        ${renderFooter()}
-      `;
-    }
-
-    function renderBridgeTab() {
-      const perfItems = [
-        {
-          title: "동시성 메모리 (1,000개 작업 기준)",
-          note: "OS 스레드(각 ~1MB 스택) vs 경량 코루틴(수 KB 힙 객체)",
-          javaLbl: "~1,000MB", javaPct: 100,
-          ktLbl: "~3MB", ktPct: 5,
-          badge: "메모리 99%↓",
-        },
-        {
-          title: "모델·Null 방어 코드량",
-          note: "POJO + 수동 null 체크 vs data class + ?. ?:",
-          javaLbl: "100%", javaPct: 100,
-          ktLbl: "~35%", ktPct: 35,
-          badge: "코드량 ~65%↓",
-        },
-        {
-          title: "스코프/고차함수 객체 할당",
-          note: "표준 let/apply/run은 inline 컴파일되어 람다 객체 생성 0건",
-          javaLbl: "익명 객체", javaPct: 70,
-          ktLbl: "0건(inline)", ktPct: 6,
-          badge: "GC 부담 최소화",
-        },
-        {
-          title: "순수 CPU 연산 속도 (JVM/DEX)",
-          note: "둘 다 동일 JVM 바이트코드로 컴파일되어 연산 속도는 동등",
-          javaLbl: "100%", javaPct: 100,
-          ktLbl: "~100%", ktPct: 100,
-          badge: "성능 동등",
-        },
-      ];
-
-      return `
-        <div>
-          <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">Java vs Kotlin 성능 · 코드 비교</h2>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">안드로이드/JVM 환경에서의 실제 런타임·메모리 차이와 핵심 코드 대응표입니다.</p>
-        </div>
-
-        <div class="p-card">
-          <div class="p-card-head">
-            <div>
-              <div class="p-card-title">런타임 · 퍼포먼스 핵심 비교</div>
-              <div class="p-card-sub">과장 없이 JVM 바이트코드·코루틴·inline 기준으로 정리</div>
-            </div>
-            <span class="status-pill status-ok">JVM / ART</span>
-          </div>
-          <div class="visual-stage" style="gap:12px;">
-            ${perfItems.map(p => `
-              <div style="display:flex;flex-direction:column;gap:5px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="font-size:12.5px;">${p.title}</strong>
-                  <span class="impact-badge">${p.badge}</span>
-                </div>
-                <div style="font-size:11.5px;color:var(--text-secondary);">${p.note}</div>
-                <div class="loc-compare">
-                  <div class="loc-row">
-                    <span class="loc-lang" style="color:var(--secondary)">Java</span>
-                    <div class="loc-track"><div class="loc-fill java" style="width:${p.javaPct}%"></div></div>
-                    <span class="loc-num" style="width:66px;">${p.javaLbl}</span>
-                  </div>
-                  <div class="loc-row">
-                    <span class="loc-lang" style="color:var(--primary)">Kotlin</span>
-                    <div class="loc-track"><div class="loc-fill kt" style="width:${p.ktPct}%"></div></div>
-                    <span class="loc-num" style="width:66px;">${p.ktLbl}</span>
-                  </div>
-                </div>
-              </div>
-            `).join("")}
-            <div style="background:var(--surface);border:1px solid var(--outline);border-radius:10px;padding:10px;font-size:11.5px;color:var(--text-secondary);line-height:1.55;">
-              <strong style="color:var(--text);">💡 실무 트레이드오프 (정직한 체크포인트)</strong><br/>
-              • 대용량 컬렉션 체이닝은 단계마다 중간 리스트를 만들므로, 데이터가 많을 때는 <code style="color:var(--primary)">asSequence()</code> 지연 평가를 써야 Java Stream과 동등한 메모리 효율이 나옵니다.<br/>
-              • 클린 빌드 속도는 Kotlin 컴파일러가 javac보다 다소 느릴 수 있어 Gradle 증분 빌드·캐시 설정이 중요합니다.
-            </div>
-          </div>
-        </div>
-
-        <div class="section-row">
-          <span class="section-title">1:1 핵심 코드 대응표</span>
-          <span style="font-size:11.5px;color:var(--text-secondary);">'코드 비교' 탭 시 툴팁</span>
-        </div>
-
-        ${BRIDGE_ITEMS.map(item => `
-          <div class="p-card" style="gap:8px;padding:14px;">
-            <div class="p-card-head">
-              <div class="p-card-title">${item.topic}</div>
-              ${renderJavaChip(item.tipKey, "코드 비교")}
-            </div>
-            <div class="bridge-map">
-              <div class="bridge-java">Java   : ${escapeHtml(item.javaWay)}</div>
-              <div class="bridge-kt">Kotlin : ${escapeHtml(item.kotlinWay)}</div>
-            </div>
-          </div>
-        `).join("")}
-        ${renderFooter()}
-      `;
-    }
-
-    function renderPracticeIntro(lesson, summary) {
-      return `
-        <div class="practice-intro">
-          <p>${summary}</p>
-          <div class="tag-row">${lesson.tags.map(t => `<span class="code-tag">${escapeHtml(t)}</span>`).join("")}</div>
         </div>
       `;
     }
 
-    function renderPracticeView() {
-      const lesson = LESSONS.find(l => l.id === state.activeLessonId);
-      if (!lesson) return "";
-
-      /* 1. NULL SAFETY — Visual Safety Shield Pipeline */
-      if (lesson.id === "null-safety") {
+    /* ---------------- TAB 1: LAB ---------------- */
+    function renderInteractiveLeft(topic) {
+      if (topic.id === "null-safety") {
         const isNull = state.nullIsNull;
-        const input = isNull ? null : state.nullText;
+        const val = isNull ? null : state.nullText;
         const ops = [
-          { expr: "input?.length", out: isNull ? "null" : `${input.length}`, badge: isNull ? ["안전 스킵", "status-warn"] : ["안전 통과", "status-ok"], danger: false, tip: "nullSafe" },
-          { expr: "input?.length ?: 0", out: isNull ? "0 (기본값)" : `${input.length}`, badge: isNull ? ["기본값 대체", "status-ok"] : ["안전 통과", "status-ok"], danger: false, tip: "nullElvis" },
-          { expr: 'input?.let { "[$it]" }', out: isNull ? "실행 안 됨" : `[${input}]`, badge: isNull ? ["블록 스킵", "status-warn"] : ["블록 실행", "status-ok"], danger: false, tip: "nullLet" },
-          { expr: "input!!.length", out: isNull ? "💥 NPE 크래시!" : `${input.length}`, badge: isNull ? ["앱 종료 위험", "status-err"] : ["통과 (위험)", "status-warn"], danger: isNull, tip: "nullBang" },
+          { expr: "input?.length", res: isNull ? "null" : `${val.length}`, p: isNull ? ["안전 스킵", "pill-warn"] : ["안전 통과", "pill-ok"], bad: false },
+          { expr: "input?.length ?: 0", res: isNull ? "0 (기본값)" : `${val.length}`, p: ["기본값 보장", "pill-ok"], bad: false },
+          { expr: 'input?.let { "[$it]" }', res: isNull ? "실행 안 됨" : `[${val}]`, p: isNull ? ["블록 스킵", "pill-warn"] : ["블록 실행", "pill-ok"], bad: false },
+          { expr: "input!!.length", res: isNull ? "💥 NPE 크래시" : `${val.length}`, p: isNull ? ["앱 종료 위험", "pill-err"] : ["위험 통과", "pill-warn"], bad: isNull },
         ];
         return `
-          ${renderPracticeIntro(lesson, "스위치를 켜서 입력을 null로 바꾸면, 어떤 연산자가 앱을 지키고 어떤 연산자가 NPE로 터지는지 색으로 바로 확인됩니다.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">입력값 컨트롤</div><div class="p-card-sub">String? 타입에 값 또는 null을 주입해 보세요</div></div>
-            </div>
-            <input class="input-field" id="nullInput" value="${escapeHtml(state.nullText)}" ${isNull ? "disabled" : ""} placeholder="문자열 입력" />
+          <div class="stage">
+            <input class="input" id="nullInput" value="${esc(state.nullText)}" ${isNull ? "disabled" : ""} placeholder="문자열 입력" />
             <div class="switch-row">
-              <span>${isNull ? "🔴 현재 null 상태 (NPE 위험 테스트 중)" : "🟢 현재 정상 문자열 상태"}</span>
+              <span>${isNull ? "🔴 null 주입됨 (Java라면 NPE 발생)" : "🟢 정상 문자열"}</span>
               <label class="switch"><input type="checkbox" id="nullSwitch" ${isNull ? "checked" : ""} /><span class="slider"></span></label>
             </div>
-          </div>
-
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">실시간 NPE 방어 파이프라인</div><div class="p-card-sub">같은 입력이 4가지 연산자 게이트를 통과한 결과</div></div>
-            </div>
-            <div class="visual-stage">
-              <div class="null-node-bar">
-                <span class="node-box ${isNull ? "is-null" : "is-valid"}">input = ${isNull ? "null" : `"${escapeHtml(input)}"`}</span>
-                <span>──▶</span>
-                <span class="status-pill ${isNull ? "status-err" : "status-ok"}">${isNull ? "Java라면 여기서 NPE!" : "정상 데이터"}</span>
-              </div>
-              <div class="pipe-grid">
-                ${ops.map(op => `
-                  <div class="pipe-cell ${op.danger ? "danger" : ""}">
-                    <div class="pipe-cell-top">
-                      <span class="status-pill ${op.badge[1]}">${op.badge[0]}</span>
-                      ${renderJavaChip(op.tip, "Java")}
-                    </div>
-                    <div class="pipe-expr">${escapeHtml(op.expr)}</div>
-                    <div class="pipe-out">${escapeHtml(op.out)}</div>
+            <div class="grid-2">
+              ${ops.map(o => `
+                <div class="mini-box ${o.bad ? "danger" : ""}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <span class="mono" style="font-size:11.5px;color:var(--primary-text);font-weight:600;">${esc(o.expr)}</span>
+                    <span class="pill ${o.p[1]}">${o.p[0]}</span>
                   </div>
-                `).join("")}
-              </div>
+                  <div style="font-size:14px;font-weight:700;">${esc(o.res)}</div>
+                </div>
+              `).join("")}
             </div>
           </div>
         `;
       }
 
-      /* 2. DATA CLASS — Code Volume Bar + Live Memory Boxes */
-      if (lesson.id === "data-class") {
-        const nameChanged = state.dcName !== "민수";
-        const levelChanged = state.dcLevel !== 1;
-        const sameVal = !nameChanged && !levelChanged;
+      if (topic.id === "data-class") {
+        const same = state.dcName === "민수" && state.dcLevel === 1;
         return `
-          ${renderPracticeIntro(lesson, "Java 42줄 POJO와 Kotlin 1줄의 차이를 보고, copy()로 불변 객체가 복제되는 메모리 구조를 눈으로 확인하세요.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">코드량 비교 (Java POJO vs Kotlin)</div><div class="p-card-sub">getter · equals · hashCode · toString · copy 포함</div></div>
-              ${renderJavaChip("dataOverview", "코드 비교")}
-            </div>
-            <div class="visual-stage">
-              <div class="loc-compare">
-                <div class="loc-row"><span class="loc-lang" style="color:var(--secondary)">Java</span><div class="loc-track"><div class="loc-fill java"></div></div><span class="loc-num">42줄</span></div>
-                <div class="loc-row"><span class="loc-lang" style="color:var(--primary)">Kotlin</span><div class="loc-track"><div class="loc-fill kt"></div></div><span class="loc-num">1줄</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">copy() 불변 객체 메모리 시각화</div><div class="p-card-sub">바뀐 프로퍼티만 보라색으로 강조되고 원본(@A10F)은 불변 유지</div></div>
-              ${renderJavaChip("dataCopy", "copy 비교")}
-            </div>
-            <input class="input-field" id="dcNameInput" value="${escapeHtml(state.dcName)}" placeholder="이름 (name)" />
+          <div class="stage">
+            <input class="input" id="dcNameInput" value="${esc(state.dcName)}" placeholder="이름 (name)" />
             <div class="btn-row">
-              <button type="button" class="btn btn-primary" id="dcLevelUpBtn">레벨 +1 (copy)</button>
-              <button type="button" class="btn btn-tonal" id="dcResetBtn">원본으로 초기화</button>
+              <button type="button" class="btn btn-primary" id="dcUpBtn">copy(level + 1)</button>
+              <button type="button" class="btn btn-outline" id="dcResetBtn">원본 초기화</button>
             </div>
-            <div class="visual-stage">
-              <div class="mem-grid">
-                <div class="mem-box">
-                  <div class="mem-head"><strong>origin</strong><span>@A10F</span></div>
-                  <div class="mem-field">name = "민수"</div>
-                  <div class="mem-field">level = 1</div>
-                  <div class="mem-field">role = "Android"</div>
-                </div>
-                <div class="mem-box ${!sameVal ? "modified" : ""}">
-                  <div class="mem-head"><strong>current</strong><span>${sameVal ? "@A10F" : "@B29C"}</span></div>
-                  <div class="mem-field ${nameChanged ? "changed" : ""}">name = "${escapeHtml(state.dcName)}"</div>
-                  <div class="mem-field ${levelChanged ? "changed" : ""}">level = ${state.dcLevel}</div>
-                  <div class="mem-field">role = "Android"</div>
-                </div>
+            <div class="grid-2">
+              <div class="mini-box">
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-2);"><strong>origin</strong><span class="mono">@A10F</span></div>
+                <div class="mono" style="font-size:12px;">name = "민수"<br/>level = 1<br/>role = "Android"</div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <span class="status-pill ${sameVal ? "status-ok" : "status-warn"}">== 값 비교: ${sameVal}</span>
-                  <span class="status-pill ${sameVal ? "status-ok" : "status-err"}">=== 주소 비교: ${sameVal}</span>
-                </div>
-                ${renderJavaChip("dataEquals", "== 차이")}
+              <div class="mini-box ${!same ? "highlight" : ""}">
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-2);"><strong>current</strong><span class="mono">${same ? "@A10F" : "@B29C"}</span></div>
+                <div class="mono" style="font-size:12px;">name = "${esc(state.dcName)}"<br/>level = ${state.dcLevel}<br/>role = "Android"</div>
               </div>
+            </div>
+            <div class="btn-row">
+              <span class="pill ${same ? "pill-ok" : "pill-warn"}">== 값 비교: ${same}</span>
+              <span class="pill ${same ? "pill-ok" : "pill-err"}">=== 주소 비교: ${same}</span>
             </div>
           </div>
         `;
       }
 
-      /* 3. COLLECTIONS — Live Visual Funnel & Group Buckets */
-      if (lesson.id === "collections") {
+      if (topic.id === "collections") {
         const tags = ["전체", "UI", "네트워크", "테스트"];
-        const matches = (t) => (state.colTag === "전체" || t.tag === state.colTag) && t.priority >= state.colMinP;
-        const filtered = SAMPLE_TASKS.filter(matches);
+        const okFn = (t) => (state.colTag === "전체" || t.tag === state.colTag) && t.priority >= state.colMinP;
+        const filtered = SAMPLE_TASKS.filter(okFn);
         const grouped = {};
-        filtered.forEach(t => { (grouped[t.tag] = grouped[t.tag] || []).push(t); });
-
+        filtered.forEach(t => (grouped[t.tag] = grouped[t.tag] || []).push(t));
         return `
-          ${renderPracticeIntro(lesson, "조건을 바꾸면 어떤 데이터가 filter에서 탈락(흐림)하고, 남은 데이터가 groupBy 버킷으로 어떻게 묶이는지 실시간으로 보입니다.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">필터 조건 조절</div><div class="p-card-sub">최소 우선순위: P${state.colMinP} 이상</div></div>
-              ${renderJavaChip("colOverview", "Stream 비교")}
+          <div class="stage">
+            <div class="chip-row">
+              ${tags.map(t => `<button type="button" class="chip ${state.colTag === t ? "selected" : ""}" data-coltag="${t}">${t}</button>`).join("")}
             </div>
-            <div class="chip-group">
-              ${tags.map(t => `<button type="button" class="filter-chip ${state.colTag === t ? "selected" : ""}" data-col-tag="${t}">${t}</button>`).join("")}
-            </div>
+            <div style="font-size:12.5px;color:var(--text-2);">최소 우선순위: <strong>P${state.colMinP}</strong> (통과 ${filtered.length}/${SAMPLE_TASKS.length}건)</div>
             <input type="range" id="colSlider" min="1" max="5" step="1" value="${state.colMinP}" />
-          </div>
-
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">데이터 파이프라인 시각화</div><div class="p-card-sub">원본 ${SAMPLE_TASKS.length}건 → filter 통과 ${filtered.length}건 → groupBy ${Object.keys(grouped).length}그룹</div></div>
-              ${renderJavaChip("colGroup", "groupBy")}
+            <div class="chip-row">
+              ${SAMPLE_TASKS.map(t => {
+                const ok = okFn(t);
+                return `<span class="pill ${ok ? "pill-kt" : ""}" style="${ok ? "" : "opacity:0.35;text-decoration:line-through;background:var(--surface);"}">${t.title} P${t.priority}</span>`;
+              }).join("")}
             </div>
-            <div class="visual-stage">
-              <div class="stage-label">STEP 1 · filter { it.priority >= ${state.colMinP} }</div>
-              <div class="funnel-chips">
-                ${SAMPLE_TASKS.map(t => {
-                  const ok = matches(t);
-                  return `<span class="task-pill ${ok ? "active" : "filtered-out"}">${t.title} <strong>P${t.priority}</strong></span>`;
-                }).join("")}
-              </div>
-              <div class="stage-label" style="margin-top:4px;">STEP 2 · groupBy { it.tag }</div>
-              ${Object.keys(grouped).length ? `
-                <div class="bucket-grid">
-                  ${Object.entries(grouped).map(([k, list]) => `
-                    <div class="bucket-card">
-                      <div class="bucket-head"><span>${k}</span><span>${list.length}건</span></div>
-                      ${list.map(i => `<div style="font-size:12px;">• ${i.title} (P${i.priority})</div>`).join("")}
-                    </div>
-                  `).join("")}
+            <div class="grid-2">
+              ${Object.keys(grouped).length ? Object.entries(grouped).map(([k, arr]) => `
+                <div class="mini-box">
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--primary-text);"><span>${k}</span><span>${arr.length}건</span></div>
+                  <div style="font-size:12px;color:var(--text-2);">${arr.map(x => `• ${x.title}`).join("<br/>")}</div>
                 </div>
-              ` : `<div style="font-size:12.5px;color:var(--text-secondary);">조건에 맞는 항목이 없습니다. 슬라이더를 낮춰보세요!</div>`}
+              `).join("") : `<div style="font-size:12.5px;color:var(--text-2);">조건에 맞는 항목이 없습니다.</div>`}
             </div>
           </div>
         `;
       }
 
-      /* 4. EXTENSIONS — Live Visual Transformation Tiles */
-      if (lesson.id === "extensions") {
+      if (topic.id === "extensions") {
         const txt = state.extText;
         const isEmail = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(txt);
-        const masked = txt.length <= 4 ? "*".repeat(txt.length) : txt.slice(0, 2) + "*".repeat(txt.length - 4) + txt.slice(-2);
-        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        const masked = txt.length <= 4 ? "*".repeat(txt.length) : txt.slice(0,2) + "*".repeat(txt.length - 4) + txt.slice(-2);
         const priceNum = parseInt(state.extPrice.replace(/\D/g, ""), 10) || 0;
-        const won = priceNum.toLocaleString("ko-KR") + "원";
-
+        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
         return `
-          ${renderPracticeIntro(lesson, "Java의 정적 유틸 클래스(StringUtils, PriceUtils) 대신 타입에 직접 붙인 확장 함수의 실시간 변환 결과를 확인하세요.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">입력값 테스트</div><div class="p-card-sub">문자열이나 금액을 수정하면 아래 타일이 즉시 변합니다</div></div>
-              ${renderJavaChip("extOverview", "Utils 비교")}
-            </div>
-            <input class="input-field" id="extTextInput" value="${escapeHtml(state.extText)}" placeholder="문자열 (이메일 또는 문장)" />
-            <input class="input-field" id="extPriceInput" value="${escapeHtml(state.extPrice)}" placeholder="금액 (숫자)" inputmode="numeric" />
-          </div>
-
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">실시간 확장 함수 출력 카드</div><div class="p-card-sub">String · Int · Nullable 확장 결과</div></div>
-              ${renderJavaChip("extInt", "Int 확장")}
-            </div>
-            <div class="visual-stage">
-              <div class="ext-grid">
-                <div class="ext-tile">
-                  <span class="ext-tile-lbl">text.isEmail()</span>
-                  <div><span class="status-pill ${isEmail ? "status-ok" : "status-err"}">${isEmail ? "✅ 유효한 이메일" : "❌ 이메일 아님"}</span></div>
-                </div>
-                <div class="ext-tile">
-                  <span class="ext-tile-lbl">${priceNum}.toWon()</span>
-                  <div class="ext-tile-val" style="color:var(--primary);">${won}</div>
-                </div>
-                <div class="ext-tile">
-                  <span class="ext-tile-lbl">text.maskMiddle()</span>
-                  <div class="ext-tile-val" style="font-size:13.5px;">${escapeHtml(masked || "-")}</div>
-                </div>
-                <div class="ext-tile">
-                  <span class="ext-tile-lbl">text.wordCount</span>
-                  <div class="ext-tile-val">${words}개 단어</div>
-                </div>
-              </div>
+          <div class="stage">
+            <input class="input" id="extText" value="${esc(state.extText)}" placeholder="이메일 또는 문자열" />
+            <input class="input" id="extPrice" value="${esc(state.extPrice)}" placeholder="금액 (숫자)" inputmode="numeric" />
+            <div class="grid-2">
+              <div class="mini-box"><span class="mono" style="font-size:11px;color:var(--text-2);">text.isEmail()</span><span class="pill ${isEmail ? "pill-ok" : "pill-err"}">${isEmail ? "✓ 유효한 이메일" : "✕ 이메일 아님"}</span></div>
+              <div class="mini-box"><span class="mono" style="font-size:11px;color:var(--text-2);">${priceNum}.toWon()</span><strong style="font-size:16px;color:var(--primary-text);">${priceNum.toLocaleString("ko-KR")}원</strong></div>
+              <div class="mini-box"><span class="mono" style="font-size:11px;color:var(--text-2);">text.maskMiddle()</span><strong class="mono" style="font-size:13px;">${esc(masked || "-")}</strong></div>
+              <div class="mini-box"><span class="mono" style="font-size:11px;color:var(--text-2);">text.wordCount</span><strong style="font-size:15px;">${words}개 단어</strong></div>
             </div>
           </div>
         `;
       }
 
-      /* 5. SCOPE FUNCTIONS — Interactive 2x2 Decision Matrix */
-      if (lesson.id === "scope-functions") {
+      if (topic.id === "scope-functions") {
         const k = state.scopeKind;
-        const meta = SCOPE_META[k];
-        const inp = state.scopeInput;
-        const trimmed = inp.trim();
-        let snippet = "", out = "";
-        if (k === "let") { snippet = `input.let { it.trim().uppercase() }`; out = trimmed.toUpperCase(); }
-        else if (k === "apply") { snippet = `StringBuilder().apply {\n    append("[").append(input.trim()).append("]")\n}.toString()`; out = `[${trimmed}]`; }
-        else if (k === "run") { snippet = `input.run { "원본 \${length}자 → trim \${trim().length}자" }`; out = `원본 ${inp.length}자 → trim ${trimmed.length}자`; }
-        else if (k === "also") { snippet = `val out = input.trim().also { log = "로그: '$it'" }`; out = `반환: '${trimmed}'  |  로그: '${trimmed}'`; }
-        else { snippet = `with(input.trim()) { "첫글자=\${firstOrNull()}, 길이=\$length" }`; out = `첫글자=${trimmed[0] || "-"}, 길이=${trimmed.length}`; }
-
-        const mxBtn = (fn) => `<button type="button" class="mx-btn ${k === fn ? "selected" : ""}" data-scope="${fn}">${fn}</button>`;
-
+        const trimmed = state.scopeInput.trim();
+        const outputs = {
+          let: `결과 반환: "${trimmed.toUpperCase()}"`,
+          apply: `객체 자신 반환: "[${trimmed}]"`,
+          run: `결과 반환: "원본 ${state.scopeInput.length}자 → trim ${trimmed.length}자"`,
+          also: `객체 자신 반환: "${trimmed}" (부가 로그 기록)`,
+          with: `결과 반환: "첫글자=${trimmed[0] || "-"}, 길이=${trimmed.length}"`,
+        };
+        const btn = (fn) => `<button type="button" class="chip ${k === fn ? "selected" : ""}" data-scope="${fn}">${fn}</button>`;
         return `
-          ${renderPracticeIntro(lesson, "헷갈리는 스코프 함수 5종을 '참조(it vs this)' × '반환값(결과 vs 자신)' 2×2 매트릭스에서 눌러 비교해 보세요.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">2×2 스코프 함수 선택 매트릭스</div><div class="p-card-sub">셀 안의 함수 버튼을 누르면 아래 코드와 결과가 바뀝니다</div></div>
-              ${renderJavaChip(meta.tipKey, "Java 비교")}
+          <div class="stage">
+            <div class="matrix">
+              <div class="mx-h"></div>
+              <div class="mx-h">참조: <code>it</code></div>
+              <div class="mx-h">참조: <code>this</code></div>
+              <div class="mx-h">람다 결과</div>
+              <div class="mx-c">${btn("let")}</div>
+              <div class="mx-c">${btn("run")} ${btn("with")}</div>
+              <div class="mx-h">객체 자신</div>
+              <div class="mx-c">${btn("also")}</div>
+              <div class="mx-c">${btn("apply")}</div>
             </div>
-            <div class="visual-stage">
-              <div class="matrix-table">
-                <div class="mx-hdr"></div>
-                <div class="mx-hdr">참조: <code>it</code></div>
-                <div class="mx-hdr">참조: <code>this</code></div>
-
-                <div class="mx-hdr">반환:<br/>람다 결과</div>
-                <div class="mx-cell">${mxBtn("let")}</div>
-                <div class="mx-cell">${mxBtn("run")} ${mxBtn("with")}</div>
-
-                <div class="mx-hdr">반환:<br/>객체 자신</div>
-                <div class="mx-cell">${mxBtn("also")}</div>
-                <div class="mx-cell">${mxBtn("apply")}</div>
-              </div>
+            <input class="input" id="scopeInput" value="${esc(state.scopeInput)}" placeholder="입력 문자열" />
+            <div class="mini-box highlight">
+              <span class="mono" style="font-size:12px;color:var(--primary-text);font-weight:700;">선택된 함수: ${k}</span>
+              <span style="font-size:13.5px;font-weight:600;">${esc(outputs[k])}</span>
             </div>
-            <input class="input-field" id="scopeInput" value="${escapeHtml(state.scopeInput)}" placeholder="입력 문자열" />
-            <div class="result-row">
-              <div class="result-body">
-                <div class="result-expr">${k} · ${meta.use}</div>
-                <div class="result-val">${escapeHtml(out)}</div>
-              </div>
-            </div>
-            ${renderCodeBlock(snippet, "Kotlin")}
           </div>
         `;
       }
 
-      /* 6. SEALED STATE — Live Mini Android UI Mockup + Highlighted when Branch */
-      if (lesson.id === "sealed-state") {
-        const states = ["Idle", "Loading", "Success", "Error"];
+      if (topic.id === "sealed-state") {
         const s = state.sealedState;
-        let phoneContent = "";
-        if (s === "Idle") {
-          phoneContent = `<div style="text-align:center;color:var(--text-secondary);font-size:13px;">💤 요청 대기 중<br/><span style="font-size:11.5px;">상태 버튼을 눌러 UI 변화를 확인하세요</span></div>`;
-        } else if (s === "Loading") {
-          phoneContent = `
-            <div style="font-size:11.5px;color:var(--primary);font-weight:700;">⏳ 데이터 불러오는 중...</div>
-            <div class="shimmer-line" style="width:75%"></div>
-            <div class="shimmer-line" style="width:100%"></div>
-            <div class="shimmer-line" style="width:55%"></div>
-          `;
-        } else if (s === "Success") {
-          phoneContent = `
-            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="status-pill status-ok">✅ 3건 로드 완료</span></div>
-            <div class="mini-list-item"><span>Kotlin</span><span style="color:var(--primary)">v2.0</span></div>
-            <div class="mini-list-item"><span>Jetpack Compose</span><span style="color:var(--primary)">UI</span></div>
-            <div class="mini-list-item"><span>Coroutines</span><span style="color:var(--primary)">Async</span></div>
-          `;
-        } else {
-          phoneContent = `
-            <div style="background:var(--err-bg);color:var(--err-fg);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:4px;">
-              <strong>⚠️ HTTP 404 오류</strong>
-              <span style="font-size:12px;">데이터를 찾을 수 없습니다 (스마트 캐스트로 code/message 바로 접근)</span>
-            </div>
-          `;
-        }
-
-        const branches = [
-          { id: "Idle", code: 'LoadState.Idle -> IdleView()' },
-          { id: "Loading", code: 'LoadState.Loading -> SkeletonShimmer()' },
-          { id: "Success", code: 'is LoadState.Success -> ItemList(state.items)' },
-          { id: "Error", code: 'is LoadState.Error -> ErrorBanner(state.code)' },
-        ];
+        let ui = "";
+        if (s === "Idle") ui = `<div style="text-align:center;color:var(--text-2);padding:16px 0;">💤 요청 대기 중</div>`;
+        else if (s === "Loading") ui = `<div style="display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;font-weight:700;color:var(--primary-text);">⏳ 스켈레톤 로딩 중...</div><div class="shimmer" style="width:70%"></div><div class="shimmer" style="width:100%"></div><div class="shimmer" style="width:55%"></div></div>`;
+        else if (s === "Success") ui = `<div style="display:flex;flex-direction:column;gap:6px;"><span class="pill pill-ok">✓ 3건 로드 완료</span><div style="font-size:13px;font-weight:600;">• Kotlin 2.0 · Jetpack Compose · Coroutines</div></div>`;
+        else ui = `<div style="background:var(--err-soft);color:var(--err);padding:12px;border-radius:10px;font-size:13px;"><strong>⚠️ HTTP 404</strong> — 스마트 캐스트로 state.code 바로 접근</div>`;
 
         return `
-          ${renderPracticeIntro(lesson, "상태 버튼을 누르면 아래 안드로이드 미니 화면이 즉시 바뀌고, when 분기 중 실행된 줄이 실시간 하이라이트됩니다.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">UI 상태 전환 & 실시간 화면 프리뷰</div><div class="p-card-sub">sealed interface 덕분에 else 없이 모든 상태를 안전하게 렌더링</div></div>
-              ${renderJavaChip("sealedOverview", "Java 비교")}
+          <div class="stage">
+            <div class="chip-row">
+              ${["Idle","Loading","Success","Error"].map(st => `<button type="button" class="chip ${s === st ? "selected" : ""}" data-sealed="${st}">${st}</button>`).join("")}
             </div>
-            <div class="chip-group">
-              ${states.map(st => `<button type="button" class="filter-chip ${s === st ? "selected" : ""}" data-sealed="${st}">${st}</button>`).join("")}
-            </div>
-            <div class="visual-stage">
-              <div class="stage-label">LIVE UI PREVIEW · LoadState.${s}</div>
-              <div class="mini-phone">${phoneContent}</div>
-              <div class="code-block" style="gap:3px;">
-                <span class="lang-badge lang-kotlin">when (state) 실시간 매칭</span>
-                ${branches.map(b => `<div class="when-branch-line ${s === b.id ? "active" : ""}">${escapeHtml(b.code)}</div>`).join("")}
-              </div>
-            </div>
+            <div class="mini-box" style="min-height:110px;justify-content:center;">${ui}</div>
+            <div style="font-size:12px;color:var(--text-2);">오른쪽 Kotlin 코드에서 매칭된 <code>when</code> 분기 줄이 하이라이트됩니다.</div>
           </div>
         `;
       }
 
-      /* 7. COROUTINES — Real-time Animated Gantt Timeline */
-      if (lesson.id === "coroutines") {
+      if (topic.id === "coroutines") {
         return `
-          ${renderPracticeIntro(lesson, "700ms 작업 2개를 순차 실행과 async 병렬 실행으로 돌려, 실제 시간축(Gantt) 위에서 속도 차이와 즉시 취소를 눈으로 확인하세요.")}
-          <div class="p-card">
-            <div class="p-card-head">
-              <div><div class="p-card-title">실시간 실행 타임라인 (0ms ~ 1400ms)</div><div class="p-card-sub">순차는 A 끝나고 B 시작(~1400ms) · 병렬은 A/B 동시 시작(~700ms)</div></div>
-              ${renderJavaChip("coroutineParallel", "병렬 비교")}
-            </div>
+          <div class="stage">
             <div class="btn-row">
-              <button type="button" class="btn btn-tonal" id="coSeqBtn">순차 실행 (~1.4s)</button>
-              <button type="button" class="btn btn-primary" id="coParBtn">병렬 실행 (~0.7s)</button>
+              <button type="button" class="btn btn-soft" id="coSeqBtn">순차 실행 (~1.4s)</button>
+              <button type="button" class="btn btn-primary" id="coParBtn">async 병렬 (~0.7s)</button>
+              <button type="button" class="btn btn-outline" id="coCancelBtn" ${state.coRunning ? "" : "disabled"}>취소</button>
             </div>
-            <button type="button" class="btn btn-outline" id="coCancelBtn" ${state.coRunning ? "" : "disabled"}>실행 중 즉시 취소 (job.cancel())</button>
-
-            <div class="visual-stage">
-              <div class="gantt-wrap">
-                <div class="gantt-row">
-                  <span class="gantt-lbl">Task A</span>
-                  <div class="gantt-track">
-                    <div class="gantt-bar task-a ${state.coCanceled ? "canceled" : ""}" style="left:${state.coAStart}%;width:${state.coAWidth}%;">
-                      ${state.coAWidth > 14 ? "프로필" : ""}
-                    </div>
-                  </div>
-                </div>
-                <div class="gantt-row">
-                  <span class="gantt-lbl">Task B</span>
-                  <div class="gantt-track">
-                    <div class="gantt-bar task-b ${state.coCanceled ? "canceled" : ""}" style="left:${state.coBStart}%;width:${state.coBWidth}%;">
-                      ${state.coBWidth > 14 ? "알림" : ""}
-                    </div>
-                  </div>
-                </div>
-                <div class="gantt-axis"><span>0ms</span><span>700ms</span><span>1400ms</span></div>
-              </div>
-              <div class="result-row" style="margin-top:4px;">
-                <div class="result-body">
-                  <div class="result-expr">${state.coRunning ? "실행 중..." : "실행 결과"}</div>
-                  <div class="result-val">${escapeHtml(state.coStatus)} (${state.coElapsed})</div>
-                </div>
-              </div>
+            <div class="gantt-row">
+              <span style="width:58px;font-size:12px;font-weight:700;color:var(--text-2);">Task A</span>
+              <div class="gantt-track"><div class="gantt-bar" style="left:${state.coAStart}%;width:${state.coAWidth}%;background:${state.coCanceled ? "var(--err)" : "var(--primary)"};">${state.coAWidth > 16 ? "프로필" : ""}</div></div>
             </div>
+            <div class="gantt-row">
+              <span style="width:58px;font-size:12px;font-weight:700;color:var(--text-2);">Task B</span>
+              <div class="gantt-track"><div class="gantt-bar" style="left:${state.coBStart}%;width:${state.coBWidth}%;background:${state.coCanceled ? "var(--err)" : "var(--teal)"};">${state.coBWidth > 16 ? "알림" : ""}</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-left:68px;font-size:11px;color:var(--text-3);" class="mono"><span>0ms</span><span>700ms</span><span>1400ms</span></div>
+            <div class="mini-box"><span style="font-size:13px;font-weight:600;">${esc(state.coStatus)} <span class="mono" style="color:var(--primary-text);">(${state.coElapsed})</span></span></div>
           </div>
         `;
       }
-
       return "";
     }
 
-    function stopCoroutineAnim() {
-      if (state.coRaf) cancelAnimationFrame(state.coRaf);
-      state.coRaf = null;
+    function renderLabPage() {
+      const topic = TOPICS.find(t => t.id === state.topicId) || TOPICS[0];
+      const sealedLineMap = { Idle: 8, Loading: 9, Success: 10, Error: 11 };
+      const hlLine = topic.id === "sealed-state" ? sealedLineMap[state.sealedState] : -1;
+
+      return `
+        <section class="hero-bar">
+          <div class="hero-left">
+            <h1>Java 개발자를 위한 Kotlin 핵심 실습</h1>
+            <p>왼쪽에서 직접 조작하고, 오른쪽에서 Java와 Kotlin 코드를 나란히 비교하세요. 작은 <strong>ⓘ</strong> 아이콘에 마우스를 올리면 장단점이 간략히 뜹니다.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>-65%</strong><span>평균 코드량</span></div>
+            <div class="hero-stat"><strong>0%</strong><span>컴파일 NPE</span></div>
+            <div class="hero-stat"><strong>2×</strong><span>async 병렬</span></div>
+          </div>
+        </section>
+
+        <div class="topic-bar">
+          ${TOPICS.map(t => `
+            <button type="button" class="topic-pill ${t.id === topic.id ? "active" : ""}" data-topic="${t.id}">
+              <span class="lv-dot lv-${t.level}"></span>
+              <span>${t.icon} ${t.title}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="workbench">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-wrap">
+                  <span class="card-title">${topic.icon} ${topic.title}</span>
+                  <span class="pill pill-kt">${topic.levelLabel}</span>
+                  ${renderInfoTip(topic.pro, topic.con)}
+                </div>
+                <div class="card-sub">직접 입력·클릭하며 동작 차이를 확인하세요</div>
+              </div>
+            </div>
+            ${renderInteractiveLeft(topic)}
+          </div>
+
+          ${renderCodePanel(topic, hlLine)}
+        </div>
+      `;
     }
 
+    /* ---------------- TAB 2: PERFORMANCE & CHARTS ---------------- */
+    function renderPerfPage() {
+      const bars = [
+        { title: "동시성 메모리 (1,000개 작업)", jLbl: "~1,000MB", jPct: 100, kLbl: "~3MB", kPct: 4, pro: "코루틴은 OS 스레드가 아닌 힙 객체라 수만 개도 가볍습니다.", con: "블로킹 I/O를 Dispatchers.Default에 넣으면 스레드 풀이 막힙니다." },
+        { title: "모델·Null 방어 코드량", jLbl: "100%", jPct: 100, kLbl: "35%", kPct: 35, pro: "data class와 ?. ?: 연산자로 보일러플레이트를 크게 줄입니다.", con: "자동 생성 메서드가 늘어 APK 메서드 수(DEX)에 미세 영향이 있습니다." },
+        { title: "고차함수·스코프 객체 할당", jLbl: "익명 객체", jPct: 72, kLbl: "0건 (inline)", kPct: 6, pro: "inline 컴파일로 람다 객체 생성 및 GC 부담을 없앱니다.", con: "큰 함수를 inline하면 바이트코드 크기가 커질 수 있습니다." },
+        { title: "순수 CPU 연산 (JVM/ART)", jLbl: "100%", jPct: 100, kLbl: "100%", kPct: 100, pro: "동일 JVM 바이트코드로 컴파일되어 Java와 연산 속도가 동등합니다.", con: "클린 빌드 속도는 Kotlin 컴파일러가 javac보다 다소 느릴 수 있습니다." },
+      ];
+
+      return `
+        <div class="grid-3">
+          ${renderDonut(97, "var(--primary)", "POJO 코드 절감", "Java 42줄 → data class 1줄")}
+          ${renderDonut(99, "var(--teal)", "동시성 메모리 절감", "스레드 1GB → 코루틴 3MB")}
+          ${renderDonut(100, "var(--ok)", "JVM 호환성", "기존 Java 코드와 100% 상호운용")}
+        </div>
+
+        <div class="workbench">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-title">📊 Java vs Kotlin 성능·구조 차트</span>
+                ${renderInfoTip("JVM/Android 런타임 기준의 실제 차이를 시각화했습니다.", "단순 수치보다 워크로드 특성(I/O vs CPU)에 맞춰 선택해야 합니다.")}
+              </div>
+            </div>
+            <div class="stage" style="gap:16px;">
+              ${bars.map(b => `
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;">
+                    <span>${b.title}</span>
+                    ${renderInfoTip(b.pro, b.con)}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                    <span style="width:46px;font-weight:700;color:var(--java);">Java</span>
+                    <div class="bar-track" style="flex:1;"><div class="bar-fill bar-java" style="width:${b.jPct}%"></div></div>
+                    <span class="mono" style="width:74px;text-align:right;font-size:11.5px;">${b.jLbl}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                    <span style="width:46px;font-weight:700;color:var(--primary-text);">Kotlin</span>
+                    <div class="bar-track" style="flex:1;"><div class="bar-fill bar-kt" style="width:${b.kPct}%"></div></div>
+                    <span class="mono" style="width:74px;text-align:right;font-size:11.5px;">${b.kLbl}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-wrap">
+                  <span class="card-title">⚡ 라이브 로딩 시뮬레이터</span>
+                  ${renderInfoTip("코루틴 async 병렬 호출이 순차 호출 대비 체감 응답 시간을 절반으로 줄입니다.", "네트워크 대역폭이나 서버 Rate Limit은 별도로 고려해야 합니다.")}
+                </div>
+                <div class="card-sub">API 3건 동시 조회 시뮬레이션 (로딩바 비교)</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="runBenchBtn" ${state.benchRunning ? "disabled" : ""}>${state.benchRunning ? "실행 중..." : "시뮬레이션 시작"}</button>
+            </div>
+            <div class="stage" style="gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
+                  <strong style="color:var(--java);">Java 순차 블로킹 호출 (API 1 → 2 → 3)</strong>
+                  <span class="mono">${Math.round(state.benchJavaPct)}%</span>
+                </div>
+                <div class="bar-track" style="height:16px;"><div class="bar-fill bar-java" style="width:${state.benchJavaPct}%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
+                  <strong style="color:var(--primary-text);">Kotlin Coroutine async 병렬 호출</strong>
+                  <span class="mono">${Math.round(state.benchKtPct)}%</span>
+                </div>
+                <div class="bar-track" style="height:16px;"><div class="bar-fill bar-kt" style="width:${state.benchKtPct}%"></div></div>
+              </div>
+              <div class="mini-box">
+                <div style="font-size:13px;font-weight:600;">
+                  ${state.benchDone ? "✅ 완료! Kotlin async 병렬 로딩이 약 2.4배 빠르게 화면을 렌더링했습니다." : state.benchRunning ? "⏳ 3개 엔드포인트(프로필·피드·알림) 응답 대기 중..." : "오른쪽 상단 '시뮬레이션 시작'을 눌러 로딩 속도 차이를 비교해 보세요."}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- TAB 3: KOTLIN ARCADE (PLAYGROUND) ---------------- */
+    function renderArcadePage() {
+      const q = QUIZ_QUESTIONS[state.quizIdx];
+      const qPct = ((state.quizIdx + (state.quizSelected !== null ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100;
+      const nodes = ["User?", "Profile?", "Address?", "City?", "Zip?"];
+
+      return `
+        <div class="workbench">
+          <!-- Mini Game 1: Java -> Kotlin Quiz -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-wrap">
+                  <span class="card-title">🎮 Java → Kotlin 한 줄 챌린지</span>
+                  ${renderInfoTip("장황한 Java 코드를 Kotlin 관용 표현으로 바꾸며 감각을 익힙니다.", "실무에서는 무조건 짧게 쓰기보다 팀 가독성 기준을 우선합니다.")}
+                </div>
+                <div class="card-sub">문제 ${state.quizIdx + 1} / ${QUIZ_QUESTIONS.length} · 현재 점수 ${state.quizScore}점</div>
+              </div>
+              <span class="pill pill-kt">Score ${state.quizScore}/${QUIZ_QUESTIONS.length}</span>
+            </div>
+
+            <div class="bar-track" style="margin-bottom:14px;"><div class="bar-fill bar-kt" style="width:${qPct}%"></div></div>
+
+            <div class="stage">
+              <div style="font-size:13.5px;font-weight:700;">Q${state.quizIdx + 1}. ${q.title}</div>
+              <div class="code-panel">
+                <div class="code-body" style="padding:12px;">${renderCodeLines(q.java)}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${q.options.map((opt, idx) => {
+                  let cls = "";
+                  if (state.quizSelected !== null) {
+                    if (idx === q.answer) cls = "correct";
+                    else if (idx === state.quizSelected) cls = "wrong";
+                  }
+                  return `<button type="button" class="quiz-option ${cls}" data-qopt="${idx}" ${state.quizSelected !== null ? "disabled" : ""}>${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${state.quizSelected !== null ? `
+                <div class="mini-box ${state.quizSelected === q.answer ? "highlight" : "danger"}">
+                  <div style="font-size:13px;font-weight:700;">${state.quizSelected === q.answer ? "🎉 정답입니다!" : "💡 아쉽네요!"} ${q.explain}</div>
+                  <div class="btn-row" style="margin-top:4px;">
+                    <button type="button" class="btn btn-primary" id="nextQuizBtn">${state.quizIdx < QUIZ_QUESTIONS.length - 1 ? "다음 문제 →" : "처음부터 다시 풀기"}</button>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Mini Game 2: NPE Pipeline Race -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title-wrap">
+                  <span class="card-title">💣 NPE 지뢰밭 레이스</span>
+                  ${renderInfoTip("중첩된 객체 체인에서 null이 하나라도 섞였을 때 Java와 Kotlin의 차이를 시뮬레이션합니다.", "Kotlin도 !! 연산자를 남발하면 동일하게 NPE가 발생합니다.")}
+                </div>
+                <div class="card-sub">노드를 클릭해 null 지뢰를 배치하고 실행해 보세요!</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="runRaceBtn" ${state.raceRunning ? "disabled" : ""}>${state.raceRunning ? "주행 중..." : "레이스 실행"}</button>
+            </div>
+
+            <div class="stage">
+              <div class="race-chain">
+                ${nodes.map((n, i) => {
+                  const isN = state.raceNulls[i];
+                  const passed = state.raceStep >= i && !isN;
+                  return `
+                    <button type="button" class="race-node ${isN ? "is-null" : passed ? "passed" : ""}" data-rnode="${i}">
+                      ${isN ? `💣 ${n}=null` : `✓ ${n}`}
+                    </button>
+                    ${i < nodes.length - 1 ? `<span style="color:var(--text-3);font-weight:700;">?.</span>` : ""}
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="code-panel">
+                <div class="code-body" style="padding:12px;">
+                  ${renderCodeLines(`val zip = user?.profile?.address?.city?.zip ?: "기본우편번호(00000)"`)}
+                </div>
+              </div>
+
+              ${state.raceResult ? `
+                <div class="grid-2">
+                  <div class="mini-box ${state.raceResult.javaCrash ? "danger" : ""}">
+                    <span class="pill ${state.raceResult.javaCrash ? "pill-err" : "pill-ok"}">Java 결과</span>
+                    <div style="font-size:13px;font-weight:700;">${state.raceResult.javaMsg}</div>
+                  </div>
+                  <div class="mini-box highlight">
+                    <span class="pill pill-ok">Kotlin 결과</span>
+                    <div style="font-size:13px;font-weight:700;">${state.raceResult.ktMsg}</div>
+                  </div>
+                </div>
+              ` : `<div style="font-size:12.5px;color:var(--text-2);">각 노드를 눌러 null 상태를 바꾼 뒤 '레이스 실행'을 눌러보세요.</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- ANIMATIONS ---------------- */
+    function stopCoroutineAnim() { if (state.coRaf) cancelAnimationFrame(state.coRaf); state.coRaf = null; }
     function startCoroutineAnim(mode) {
       stopCoroutineAnim();
-      const totalScale = 1400;
-      const taskDur = 700;
-      const targetDur = mode === "seq" ? 1400 : 700;
-      const startTs = performance.now();
-
-      state.coRunning = true;
-      state.coMode = mode;
-      state.coCanceled = false;
+      const total = 1400, taskDur = 700, target = mode === "seq" ? 1400 : 700;
+      const start = performance.now();
+      state.coRunning = true; state.coCanceled = false;
       state.coAStart = 0; state.coAWidth = 0;
       state.coBStart = mode === "seq" ? 50 : 0; state.coBWidth = 0;
-      state.coStatus = mode === "seq" ? "순차 실행 중 (Task A → Task B)" : "async 병렬 실행 중 (Task A ∥ Task B)";
-      state.coElapsed = "0ms";
-
+      state.coStatus = mode === "seq" ? "순차 실행 중..." : "async 병렬 실행 중...";
       function tick(now) {
-        const dt = now - startTs;
-        state.coElapsed = `${Math.min(Math.round(dt), targetDur)}ms`;
-
+        const dt = now - start;
+        state.coElapsed = `${Math.min(Math.round(dt), target)}ms`;
         if (mode === "seq") {
-          state.coAWidth = Math.min(dt / totalScale, 0.5) * 100;
-          state.coBWidth = dt > taskDur ? Math.min((dt - taskDur) / totalScale, 0.5) * 100 : 0;
+          state.coAWidth = Math.min(dt / total, 0.5) * 100;
+          state.coBWidth = dt > taskDur ? Math.min((dt - taskDur) / total, 0.5) * 100 : 0;
         } else {
-          const pct = Math.min(dt / totalScale, 0.5) * 100;
-          state.coAWidth = pct;
-          state.coBWidth = pct;
+          const p = Math.min(dt / total, 0.5) * 100;
+          state.coAWidth = p; state.coBWidth = p;
         }
-
-        if (dt >= targetDur) {
+        if (dt >= target) {
           state.coRunning = false;
-          state.coStatus = mode === "seq" ? "순차 완료 — 두 작업을 차례로 실행" : "async 병렬 완료 — 2배 빠르게 완료!";
-          state.coElapsed = `${Math.round(dt)}ms`;
-          state.coRaf = null;
-          render();
-          return;
+          state.coStatus = mode === "seq" ? "순차 완료 (1.4s)" : "async 병렬 완료 — 2배 빠름!";
+          state.coRaf = null; render(); return;
         }
-        render();
-        state.coRaf = requestAnimationFrame(tick);
+        render(); state.coRaf = requestAnimationFrame(tick);
       }
       state.coRaf = requestAnimationFrame(tick);
     }
 
+    function runBenchmark() {
+      if (state.benchRaf) cancelAnimationFrame(state.benchRaf);
+      state.benchRunning = true; state.benchDone = false;
+      state.benchJavaPct = 0; state.benchKtPct = 0;
+      const start = performance.now();
+      function tick(now) {
+        const dt = now - start;
+        state.benchKtPct = Math.min((dt / 900) * 100, 100);
+        state.benchJavaPct = Math.min((dt / 2100) * 100, 100);
+        if (dt >= 2100) {
+          state.benchRunning = false; state.benchDone = true; state.benchRaf = null; render(); return;
+        }
+        render(); state.benchRaf = requestAnimationFrame(tick);
+      }
+      state.benchRaf = requestAnimationFrame(tick);
+    }
+
+    function runNpeRace() {
+      state.raceRunning = true; state.raceStep = -1; state.raceResult = null; render();
+      const firstNull = state.raceNulls.indexOf(true);
+      let step = 0;
+      const timer = setInterval(() => {
+        state.raceStep = step;
+        if (step === firstNull || step === 4) {
+          clearInterval(timer);
+          state.raceRunning = false;
+          if (firstNull !== -1) {
+            const names = ["User", "Profile", "Address", "City", "Zip"];
+            state.raceResult = {
+              javaCrash: true,
+              javaMsg: `💥 ${names[firstNull]} 단계에서 NullPointerException 크래시!`,
+              ktMsg: `🛡️ ${names[firstNull]}에서 안전 스킵 → 기본값 "00000" 반환`,
+            };
+          } else {
+            state.raceResult = {
+              javaCrash: false,
+              javaMsg: "✓ 모든 노드 정상 통과 → 우편번호 반환",
+              ktMsg: "✓ 모든 노드 정상 통과 → 우편번호 반환",
+            };
+          }
+        }
+        step++;
+        render();
+      }, 260);
+    }
+
+    /* ---------------- RENDER & BIND ---------------- */
+    function render() {
+      const pageHtml = state.navTab === "lab" ? renderLabPage()
+        : state.navTab === "perf" ? renderPerfPage()
+        : renderArcadePage();
+
+      document.getElementById("root").innerHTML = `
+        <header class="navbar">
+          <div class="nav-inner">
+            <div class="brand" id="brandHome">
+              <div class="brand-mark">K</div>
+              <span class="brand-name">Kotlin Lab</span>
+              <span class="brand-tag">Java → Kotlin</span>
+            </div>
+            <nav class="nav-tabs">
+              <button type="button" class="nav-tab ${state.navTab === "lab" ? "active" : ""}" data-nav="lab">실습실 (7)</button>
+              <button type="button" class="nav-tab ${state.navTab === "perf" ? "active" : ""}" data-nav="perf">성능 차트</button>
+              <button type="button" class="nav-tab ${state.navTab === "arcade" ? "active" : ""}" data-nav="arcade">🎮 코틀린 놀이터</button>
+            </nav>
+            <div class="nav-right">
+              <button type="button" class="icon-btn" id="themeBtn" title="다크/라이트 전환">${state.theme === "dark" ? "☀️" : "🌙"}</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container">${pageHtml}</main>
+
+        <footer class="footer">
+          <div class="footer-inner">
+            <span><strong>Kotlin Lab</strong> · Java 안드로이드 개발자를 위한 비주얼 학습 포트폴리오</span>
+            <a href="https://github.com/92hoy/kotlin_tutorial" target="_blank" rel="noopener">GitHub 저장소 →</a>
+          </div>
+        </footer>
+      `;
+      bindEvents();
+    }
+
     function bindEvents() {
-      const app = document.getElementById("app");
-      app.querySelectorAll("[data-tip]").forEach(el => { el.onclick = (e) => { e.stopPropagation(); openTip(el.dataset.tip); }; });
-
-      const themeBtn = document.getElementById("themeBtn");
-      if (themeBtn) themeBtn.onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); render(); };
-
-      const backBtn = document.getElementById("backBtn");
-      if (backBtn) backBtn.onclick = () => {
-        stopCoroutineAnim(); state.coRunning = false; state.activeLessonId = null; render(); window.scrollTo({ top: 0, behavior: "instant" });
+      const root = document.getElementById("root");
+      document.getElementById("brandHome").onclick = () => { state.navTab = "lab"; render(); };
+      document.getElementById("themeBtn").onclick = () => {
+        state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); render();
       };
 
-      app.querySelectorAll("[data-tab]").forEach(el => {
-        el.onclick = () => { state.tab = el.dataset.tab; state.activeLessonId = null; render(); window.scrollTo({ top: 0, behavior: "instant" }); };
+      root.querySelectorAll("[data-nav]").forEach(el => {
+        el.onclick = () => { state.navTab = el.dataset.nav; render(); window.scrollTo({ top: 0, behavior: "instant" }); };
+      });
+      root.querySelectorAll("[data-topic]").forEach(el => {
+        el.onclick = () => { stopCoroutineAnim(); state.coRunning = false; state.topicId = el.dataset.topic; state.copied = false; render(); };
+      });
+      root.querySelectorAll("[data-cview]").forEach(el => {
+        el.onclick = () => { state.codeView = el.dataset.cview; render(); };
       });
 
-      app.querySelectorAll("[data-level]").forEach(el => {
-        el.onclick = () => { state.selectedLevel = state.selectedLevel === el.dataset.level ? null : el.dataset.level; render(); };
-      });
+      const copyBtn = document.getElementById("copyCodeBtn");
+      if (copyBtn) copyBtn.onclick = () => {
+        const t = TOPICS.find(x => x.id === state.topicId);
+        const text = state.codeView === "java" ? t.javaCode : t.ktCode;
+        navigator.clipboard?.writeText(text);
+        state.copied = true; render();
+        setTimeout(() => { state.copied = false; render(); }, 1500);
+      };
 
-      ["resetFilterBtn", "resetFilterBtn2"].forEach(id => {
-        const b = document.getElementById(id);
-        if (b) b.onclick = () => { state.selectedLevel = null; render(); };
-      });
-
-      app.querySelectorAll("[data-lesson]").forEach(el => {
-        el.onclick = () => { state.activeLessonId = el.dataset.lesson; render(); window.scrollTo({ top: 0, behavior: "instant" }); };
-      });
-
-      const bindText = (id, key, transform) => {
+      const bindTxt = (id, key, fn) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.oninput = (e) => {
-          const pos = e.target.selectionStart;
-          state[key] = transform ? transform(e.target.value) : e.target.value;
+          const p = e.target.selectionStart;
+          state[key] = fn ? fn(e.target.value) : e.target.value;
           render();
-          const next = document.getElementById(id);
-          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+          const n = document.getElementById(id);
+          if (n) { n.focus(); n.setSelectionRange(p, p); }
         };
       };
 
-      bindText("nullInput", "nullText");
-      const nullSwitch = document.getElementById("nullSwitch");
-      if (nullSwitch) nullSwitch.onchange = (e) => { state.nullIsNull = e.target.checked; render(); };
+      bindTxt("nullInput", "nullText");
+      const nSw = document.getElementById("nullSwitch");
+      if (nSw) nSw.onchange = (e) => { state.nullIsNull = e.target.checked; render(); };
 
-      bindText("dcNameInput", "dcName");
-      const dcUp = document.getElementById("dcLevelUpBtn");
-      if (dcUp) dcUp.onclick = () => { state.dcLevel += 1; render(); };
-      const dcReset = document.getElementById("dcResetBtn");
-      if (dcReset) dcReset.onclick = () => { state.dcName = "민수"; state.dcLevel = 1; render(); };
+      bindTxt("dcNameInput", "dcName");
+      const dcUp = document.getElementById("dcUpBtn");
+      if (dcUp) dcUp.onclick = () => { state.dcLevel++; render(); };
+      const dcR = document.getElementById("dcResetBtn");
+      if (dcR) dcR.onclick = () => { state.dcName = "민수"; state.dcLevel = 1; render(); };
 
-      app.querySelectorAll("[data-col-tag]").forEach(el => { el.onclick = () => { state.colTag = el.dataset.colTag; render(); }; });
-      const colSlider = document.getElementById("colSlider");
-      if (colSlider) colSlider.oninput = (e) => { state.colMinP = Number(e.target.value); render(); };
+      root.querySelectorAll("[data-coltag]").forEach(el => { el.onclick = () => { state.colTag = el.dataset.coltag; render(); }; });
+      const cSl = document.getElementById("colSlider");
+      if (cSl) cSl.oninput = (e) => { state.colMinP = Number(e.target.value); render(); };
 
-      bindText("extTextInput", "extText");
-      bindText("extPriceInput", "extPrice", v => v.replace(/\D/g, ""));
+      bindTxt("extText", "extText");
+      bindTxt("extPrice", "extPrice", v => v.replace(/\D/g, ""));
 
-      app.querySelectorAll("[data-scope]").forEach(el => { el.onclick = () => { state.scopeKind = el.dataset.scope; render(); }; });
-      bindText("scopeInput", "scopeInput");
+      root.querySelectorAll("[data-scope]").forEach(el => { el.onclick = () => { state.scopeKind = el.dataset.scope; render(); }; });
+      bindTxt("scopeInput", "scopeInput");
 
-      app.querySelectorAll("[data-sealed]").forEach(el => { el.onclick = () => { state.sealedState = el.dataset.sealed; render(); }; });
+      root.querySelectorAll("[data-sealed]").forEach(el => { el.onclick = () => { state.sealedState = el.dataset.sealed; render(); }; });
 
       const coSeq = document.getElementById("coSeqBtn");
       if (coSeq) coSeq.onclick = () => startCoroutineAnim("seq");
       const coPar = document.getElementById("coParBtn");
       if (coPar) coPar.onclick = () => startCoroutineAnim("par");
-      const coCancel = document.getElementById("coCancelBtn");
-      if (coCancel) coCancel.onclick = () => {
-        stopCoroutineAnim();
-        state.coRunning = false;
-        state.coCanceled = true;
-        state.coStatus = "작업 즉시 취소됨 (리소스 안전 정리)";
+      const coCan = document.getElementById("coCancelBtn");
+      if (coCan) coCan.onclick = () => { stopCoroutineAnim(); state.coRunning = false; state.coCanceled = true; state.coStatus = "즉시 취소됨 (job.cancel())"; render(); };
+
+      const benchBtn = document.getElementById("runBenchBtn");
+      if (benchBtn) benchBtn.onclick = runBenchmark;
+
+      root.querySelectorAll("[data-qopt]").forEach(el => {
+        el.onclick = () => {
+          const idx = Number(el.dataset.qopt);
+          state.quizSelected = idx;
+          if (idx === QUIZ_QUESTIONS[state.quizIdx].answer) state.quizScore++;
+          render();
+        };
+      });
+      const nextQ = document.getElementById("nextQuizBtn");
+      if (nextQ) nextQ.onclick = () => {
+        if (state.quizIdx < QUIZ_QUESTIONS.length - 1) {
+          state.quizIdx++; state.quizSelected = null;
+        } else {
+          state.quizIdx = 0; state.quizSelected = null; state.quizScore = 0;
+        }
         render();
       };
-    }
 
-    function render() {
-      const mainHtml = state.activeLessonId
-        ? renderPracticeView()
-        : state.tab === "home"
-          ? renderHomeTab()
-          : state.tab === "levels"
-            ? renderLevelsTab()
-            : renderBridgeTab();
-
-      document.getElementById("app").innerHTML = `${renderHeader()}<main class="main-content">${mainHtml}</main>${renderBottomNav()}`;
-      bindEvents();
+      root.querySelectorAll("[data-rnode]").forEach(el => {
+        el.onclick = () => {
+          const i = Number(el.dataset.rnode);
+          state.raceNulls[i] = !state.raceNulls[i];
+          state.raceStep = -1; state.raceResult = null;
+          render();
+        };
+      });
+      const raceBtn = document.getElementById("runRaceBtn");
+      if (raceBtn) raceBtn.onclick = runNpeRace;
     }
 
     applyTheme();
