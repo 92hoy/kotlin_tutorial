@@ -1027,11 +1027,86 @@
     }
 
     function renderBridgeTab() {
+      const perfItems = [
+        {
+          title: "동시성 메모리 (1,000개 작업 기준)",
+          note: "OS 스레드(각 ~1MB 스택) vs 경량 코루틴(수 KB 힙 객체)",
+          javaLbl: "~1,000MB", javaPct: 100,
+          ktLbl: "~3MB", ktPct: 5,
+          badge: "메모리 99%↓",
+        },
+        {
+          title: "모델·Null 방어 코드량",
+          note: "POJO + 수동 null 체크 vs data class + ?. ?:",
+          javaLbl: "100%", javaPct: 100,
+          ktLbl: "~35%", ktPct: 35,
+          badge: "코드량 ~65%↓",
+        },
+        {
+          title: "스코프/고차함수 객체 할당",
+          note: "표준 let/apply/run은 inline 컴파일되어 람다 객체 생성 0건",
+          javaLbl: "익명 객체", javaPct: 70,
+          ktLbl: "0건(inline)", ktPct: 6,
+          badge: "GC 부담 최소화",
+        },
+        {
+          title: "순수 CPU 연산 속도 (JVM/DEX)",
+          note: "둘 다 동일 JVM 바이트코드로 컴파일되어 연산 속도는 동등",
+          javaLbl: "100%", javaPct: 100,
+          ktLbl: "~100%", ktPct: 100,
+          badge: "성능 동등",
+        },
+      ];
+
       return `
         <div>
-          <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">Java → Kotlin 한눈에 치트시트</h2>
-          <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">각 항목의 '코드 비교'를 누르면 짧은 툴팁으로 바로 비교할 수 있습니다.</p>
+          <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">Java vs Kotlin 성능 · 코드 비교</h2>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-top:4px;">안드로이드/JVM 환경에서의 실제 런타임·메모리 차이와 핵심 코드 대응표입니다.</p>
         </div>
+
+        <div class="p-card">
+          <div class="p-card-head">
+            <div>
+              <div class="p-card-title">런타임 · 퍼포먼스 핵심 비교</div>
+              <div class="p-card-sub">과장 없이 JVM 바이트코드·코루틴·inline 기준으로 정리</div>
+            </div>
+            <span class="status-pill status-ok">JVM / ART</span>
+          </div>
+          <div class="visual-stage" style="gap:12px;">
+            ${perfItems.map(p => `
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:12.5px;">${p.title}</strong>
+                  <span class="impact-badge">${p.badge}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">${p.note}</div>
+                <div class="loc-compare">
+                  <div class="loc-row">
+                    <span class="loc-lang" style="color:var(--secondary)">Java</span>
+                    <div class="loc-track"><div class="loc-fill java" style="width:${p.javaPct}%"></div></div>
+                    <span class="loc-num" style="width:66px;">${p.javaLbl}</span>
+                  </div>
+                  <div class="loc-row">
+                    <span class="loc-lang" style="color:var(--primary)">Kotlin</span>
+                    <div class="loc-track"><div class="loc-fill kt" style="width:${p.ktPct}%"></div></div>
+                    <span class="loc-num" style="width:66px;">${p.ktLbl}</span>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+            <div style="background:var(--surface);border:1px solid var(--outline);border-radius:10px;padding:10px;font-size:11.5px;color:var(--text-secondary);line-height:1.55;">
+              <strong style="color:var(--text);">💡 실무 트레이드오프 (정직한 체크포인트)</strong><br/>
+              • 대용량 컬렉션 체이닝은 단계마다 중간 리스트를 만들므로, 데이터가 많을 때는 <code style="color:var(--primary)">asSequence()</code> 지연 평가를 써야 Java Stream과 동등한 메모리 효율이 나옵니다.<br/>
+              • 클린 빌드 속도는 Kotlin 컴파일러가 javac보다 다소 느릴 수 있어 Gradle 증분 빌드·캐시 설정이 중요합니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="section-row">
+          <span class="section-title">1:1 핵심 코드 대응표</span>
+          <span style="font-size:11.5px;color:var(--text-secondary);">'코드 비교' 탭 시 툴팁</span>
+        </div>
+
         ${BRIDGE_ITEMS.map(item => `
           <div class="p-card" style="gap:8px;padding:14px;">
             <div class="p-card-head">
