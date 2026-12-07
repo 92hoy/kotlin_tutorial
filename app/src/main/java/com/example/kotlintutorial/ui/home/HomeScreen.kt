@@ -1,8 +1,8 @@
 package com.example.kotlintutorial.ui.home
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,14 +16,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,101 +32,128 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.kotlintutorial.ui.components.AppFooter
 import com.example.kotlintutorial.ui.components.JavaCompareChip
-import com.example.kotlintutorial.ui.components.JavaCompareTip
+import com.example.kotlintutorial.ui.components.containerColor
+import com.example.kotlintutorial.ui.components.contentColor
 import com.example.kotlintutorial.ui.model.Lesson
-import com.example.kotlintutorial.ui.model.LessonCategory
+import com.example.kotlintutorial.ui.model.SkillLevel
 import com.example.kotlintutorial.ui.theme.CodeTextStyle
-
-private val ANDROID_JAVA_VS_KOTLIN_TIP = JavaCompareTip(
-    title = "Android: Java vs Kotlin 핵심 차이",
-    diffSummary = "Kotlin은 Null 안전성, data class, 코루틴, Compose 선언형 UI로 Java 안드로이드 대비 코드량을 크게 줄이고 런타임 오류를 예방합니다.",
-    kotlinCode = """
-        // Kotlin + Compose: 상태 변경 시 UI 자동 갱신
-        data class User(val name: String)
-        val label = user?.name ?: "게스트"
-        Text(text = label)
-    """,
-    javaCode = """
-        // Java + XML: findViewById + 수동 null 체크
-        TextView tv = findViewById(R.id.tvName);
-        String label = (user != null && user.getName() != null)
-            ? user.getName() : "게스트";
-        tv.setText(label);
-    """,
-)
-
-@Composable
-private fun LessonCategory.tintContainer(): Color = when (this) {
-    LessonCategory.BASICS -> MaterialTheme.colorScheme.primaryContainer
-    LessonCategory.FUNCTIONAL -> MaterialTheme.colorScheme.tertiaryContainer
-    LessonCategory.STATE_ASYNC -> MaterialTheme.colorScheme.secondaryContainer
-}
-
-@Composable
-private fun LessonCategory.tintContent(): Color = when (this) {
-    LessonCategory.BASICS -> MaterialTheme.colorScheme.onPrimaryContainer
-    LessonCategory.FUNCTIONAL -> MaterialTheme.colorScheme.onTertiaryContainer
-    LessonCategory.STATE_ASYNC -> MaterialTheme.colorScheme.onSecondaryContainer
-}
+import com.example.kotlintutorial.ui.theme.KotlinViolet
 
 /**
- * 개편된 홈 화면.
- * 카테고리 필터와 깔끔한 카드로 구성되어 탭 한 번으로 바로 Kotlin 실습 화면에 진입한다.
+ * 메인 실습 홈 화면.
+ * - 그라데이션 히어로 배너
+ * - 초급 · 중급 · 고급 기술 차이 한눈에 보기 + 필터 스트립
+ * - 탭 한 번으로 진입하는 7종 실습 카드
+ * - 하단 미니 푸터
  */
 @Composable
 fun HomeScreen(
     lessons: List<Lesson>,
     onOpenLesson: (Lesson) -> Unit,
+    onOpenLevelCompare: () -> Unit,
 ) {
-    var selectedCategory by remember { mutableStateOf<LessonCategory?>(null) }
-    val visibleLessons = remember(lessons, selectedCategory) {
-        if (selectedCategory == null) lessons else lessons.filter { it.category == selectedCategory }
+    var selectedLevel by remember { mutableStateOf<SkillLevel?>(null) }
+    val countByLevel = remember(lessons) { lessons.groupingBy { it.level }.eachCount() }
+    val visibleLessons = remember(lessons, selectedLevel) {
+        if (selectedLevel == null) lessons else lessons.filter { it.level == selectedLevel }
     }
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "hero") {
-                HeroHeader(totalCount = lessons.size)
-            }
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item(key = "hero") {
+            HeroBanner(
+                totalCount = lessons.size,
+                onOpenLevelCompare = onOpenLevelCompare,
+            )
+        }
 
-            item(key = "filters") {
-                CategoryFilterRow(
-                    selected = selectedCategory,
-                    onSelect = { selectedCategory = it },
+        item(key = "tier-strip") {
+            SkillTierStrip(
+                selected = selectedLevel,
+                countByLevel = countByLevel,
+                onSelect = { clicked ->
+                    selectedLevel = if (selectedLevel == clicked) null else clicked
+                },
+            )
+        }
+
+        // 특정 단계가 선택되면 해당 단계의 Java 대비 핵심 차이를 1줄 배너로 표시
+        selectedLevel?.let { level ->
+            item(key = "tier-callout-${level.name}") {
+                SelectedTierCallout(
+                    level = level,
+                    onReset = { selectedLevel = null },
                 )
             }
+        }
 
-            items(visibleLessons, key = { it.id }) { lesson ->
-                LessonCard(
-                    lesson = lesson,
-                    onClick = { onOpenLesson(lesson) },
+        item(key = "list-header") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = selectedLevel?.let { "${it.label} 실습 (${visibleLessons.size})" }
+                        ?: "전체 실습 (${visibleLessons.size})",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
+                if (selectedLevel != null) {
+                    Text(
+                        text = "전체 보기",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable { selectedLevel = null }
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                }
             }
+        }
+
+        items(visibleLessons, key = { it.id }) { lesson ->
+            LessonCard(
+                lesson = lesson,
+                onClick = { onOpenLesson(lesson) },
+            )
+        }
+
+        item(key = "footer") {
+            AppFooter()
         }
     }
 }
 
 @Composable
-private fun HeroHeader(totalCount: Int) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+private fun HeroBanner(
+    totalCount: Int,
+    onOpenLevelCompare: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(KotlinViolet, Color(0xFF4727A8)),
+                ),
+            )
+            .padding(20.dp),
     ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -136,58 +161,158 @@ private fun HeroHeader(totalCount: Int) {
             ) {
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    color = Color.White.copy(alpha = 0.16f),
                 ) {
                     Text(
-                        text = "핵심 기초 ${totalCount}개",
+                        text = "핵심 기초 ${totalCount}종",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        color = Color.White,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
-                JavaCompareChip(
-                    tip = ANDROID_JAVA_VS_KOTLIN_TIP,
-                    label = "Java vs Kotlin",
-                )
+                Surface(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .clickable(onClick = onOpenLevelCompare),
+                    shape = RoundedCornerShape(50),
+                    color = Color.White.copy(alpha = 0.22f),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = "초·중·고급 차이",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color.White,
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(13.dp),
+                        )
+                    }
+                }
             }
 
             Text(
-                text = "Kotlin Tutorial",
+                text = "직접 만지며 익히는\nKotlin 핵심 문법",
                 style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = Color.White,
             )
 
             Text(
-                text = "Java 안드로이드 개발자를 위한 Kotlin 핵심 문법 실습장. " +
-                    "항목을 눌러 바로 실행해 보고, 곳곳의 'Java 비교' 툴팁으로 차이를 확인하세요.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                text = "카드를 눌러 바로 실습하고, 곳곳의 'Java 비교' 툴팁으로 네이티브 Java와의 차이를 빠르게 확인하세요.",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.86f),
             )
         }
     }
 }
 
+/**
+ * 초급 · 중급 · 고급 3단계의 핵심 포인트를 한눈에 보고 바로 필터링하는 컴팩트 스트립.
+ */
 @Composable
-private fun CategoryFilterRow(
-    selected: LessonCategory?,
-    onSelect: (LessonCategory?) -> Unit,
+private fun SkillTierStrip(
+    selected: SkillLevel?,
+    countByLevel: Map<SkillLevel, Int>,
+    onSelect: (SkillLevel) -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        FilterChip(
-            selected = selected == null,
-            onClick = { onSelect(null) },
-            label = { Text("전체") },
-        )
-        LessonCategory.entries.forEach { category ->
-            FilterChip(
-                selected = selected == category,
-                onClick = { onSelect(category) },
-                label = { Text(category.label) },
+        SkillLevel.entries.forEach { level ->
+            val isSelected = selected == level
+            val count = countByLevel[level] ?: 0
+            Surface(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable { onSelect(level) },
+                shape = RoundedCornerShape(14.dp),
+                color = if (isSelected) level.containerColor() else MaterialTheme.colorScheme.surface,
+                border = BorderStroke(
+                    width = if (isSelected) 1.5.dp else 1.dp,
+                    color = if (isSelected) level.contentColor() else MaterialTheme.colorScheme.outline,
+                ),
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = level.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = level.contentColor(),
+                        )
+                        Text(
+                            text = "${count}개",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text(
+                        text = level.shortFocus,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SelectedTierCallout(
+    level: SkillLevel,
+    onReset: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = level.containerColor().copy(alpha = 0.55f),
+        border = BorderStroke(1.dp, level.contentColor().copy(alpha = 0.25f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "${level.label} 포인트 · ${level.headline}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                )
+                JavaCompareChip(tip = level.compareTip, label = "코드 차이")
+            }
+            Text(
+                text = level.diffFromJava,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "필터 해제하기",
+                style = MaterialTheme.typography.labelSmall,
+                color = level.contentColor(),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .clickable(onClick = onReset),
             )
         }
     }
@@ -216,13 +341,13 @@ private fun LessonCard(
             Surface(
                 modifier = Modifier.size(44.dp),
                 shape = RoundedCornerShape(12.dp),
-                color = lesson.category.tintContainer(),
+                color = lesson.level.containerColor(),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = lesson.icon,
                         contentDescription = null,
-                        tint = lesson.category.tintContent(),
+                        tint = lesson.level.contentColor(),
                         modifier = Modifier.size(22.dp),
                     )
                 }
@@ -232,11 +357,28 @@ private fun LessonCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(
-                    text = lesson.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = lesson.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = lesson.level.containerColor(),
+                    ) {
+                        Text(
+                            text = lesson.level.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = lesson.level.contentColor(),
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
+                    }
+                }
                 Text(
                     text = lesson.subtitle,
                     style = MaterialTheme.typography.bodySmall,
