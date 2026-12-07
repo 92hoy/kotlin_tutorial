@@ -1,5 +1,7 @@
 # Kotlin Tutorial
 
+> 🌐 **웹에서 바로 체험하기 (GitHub Pages):** https://92hoy.github.io/kotlin_tutorial/
+
 Java 안드로이드 개발자가 **Kotlin 핵심 기초**를 직접 만져보며 익힐 수 있도록 정리한 Jetpack Compose 실습 앱입니다.
 
 불필요한 고급 데모와 부가 예제(메모 앱, Room/Hilt/Retrofit 등)를 덜어내고, 실무에서 가장 자주 쓰는 **7가지 핵심 문법**과 **Java vs Kotlin 비교 툴팁**에 집중하도록 개편했습니다.
