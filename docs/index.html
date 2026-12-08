@@ -551,6 +551,14 @@
     .footer a { color: var(--primary-text); text-decoration: none; font-weight: 600; }
     .footer a:hover { text-decoration: underline; }
     input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .ai-badge {
+      font-size: 11.5px; font-weight: 700; white-space: nowrap;
+      padding: 5px 10px; border-radius: 999px;
+      color: var(--primary-text);
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    @media (max-width: 640px) { .ai-badge { display: none; } }
   </style>
 </head>
 <body>
@@ -1348,6 +1356,7 @@
               <button type="button" class="nav-tab ${state.navTab === "arcade" ? "active" : ""}" data-nav="arcade">🎮 코틀린 놀이터</button>
             </nav>
             <div class="nav-right">
+              <span class="ai-badge" title="이 페이지는 Claude와 Gemini를 활용해 기획하고 구현했음">✨ Built with Claude · Gemini</span>
               <button type="button" class="icon-btn" id="themeBtn" title="다크/라이트 전환">${state.theme === "dark" ? "☀️" : "🌙"}</button>
             </div>
           </div>
@@ -1358,6 +1367,7 @@
         <footer class="footer">
           <div class="footer-inner">
             <span><strong>Kotlin Lab</strong> · Java 안드로이드 개발자를 위한 비주얼 학습 포트폴리오</span>
+            <span>이 페이지와 앱은 AI 도구(Claude, Gemini)를 활용해 기획하고 구현했음. 성능 탭의 수치는 예시 값임.</span>
             <a href="https://github.com/92hoy/kotlin_tutorial" target="_blank" rel="noopener">GitHub 저장소 →</a>
           </div>
         </footer>
