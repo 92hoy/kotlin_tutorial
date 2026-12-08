@@ -103,10 +103,9 @@ function jsonResponse(body, status, extraHeaders = {}) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const clientIp =
-      request.headers.get("cf-connecting-ip") ||
-      request.headers.get("x-forwarded-for") ||
-      "unknown";
+    // x-forwarded-for는 클라이언트가 임의로 넣을 수 있어서 Rate Limiting 키로 쓰지 않음.
+    // Cloudflare가 직접 넣어 주는 cf-connecting-ip만 신뢰한다.
+    const clientIp = request.headers.get("cf-connecting-ip") || "unknown";
 
     // 1) WAF 5개 규칙 검사
     const wafBlock = evaluateWafRules(request, url);
