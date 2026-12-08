@@ -14,6 +14,7 @@ import com.example.kotlintutorial.ui.components.PracticeCard
 import com.example.kotlintutorial.ui.components.PracticeScaffold
 import com.example.kotlintutorial.ui.components.ResultRow
 
+/** 화면 상단 "Java 비교" 팝오버 내용. *Utils 정적 메서드와 확장 함수 비교. */
 private val OVERVIEW_TIP = JavaCompareTip(
     title = "확장 함수 vs Java *Utils 정적 메서드",
     diffSummary = "상속이나 유틸 클래스 없이 String·Int 같은 기존 타입에 메서드를 자연스럽게 덧붙입니다.",
@@ -27,6 +28,7 @@ private val OVERVIEW_TIP = JavaCompareTip(
     """,
 )
 
+/** Int.toWon() 카드의 Java 비교 팝오버 내용. */
 private val INT_EXT_TIP = JavaCompareTip(
     title = "기본 타입(Int) 확장 함수",
     diffSummary = "Java는 int 기본 타입에 메서드를 붙일 수 없지만, Kotlin은 12000.toWon()처럼 직접 호출합니다.",
@@ -39,6 +41,7 @@ private val INT_EXT_TIP = JavaCompareTip(
     """,
 )
 
+/** String?.orDash() 카드의 Java 비교 팝오버 내용. null 수신 확장 함수. */
 private val NULLABLE_EXT_TIP = JavaCompareTip(
     title = "Nullable 수신 타입 (String?.orDash())",
     diffSummary = "수신 타입을 String?로 선언하면 null 값에도 안전하게 바로 호출할 수 있습니다.",
@@ -51,6 +54,12 @@ private val NULLABLE_EXT_TIP = JavaCompareTip(
     """,
 )
 
+/**
+ * 확장 함수 실습 화면. 입력값에 isEmail, maskMiddle, toWon, orDash 등을 적용한 결과를 보여 준다.
+ * 함수 본문은 ExtensionFunctions.kt에 있고 단위 테스트로 검증함.
+ *
+ * @param onBack 뒤로 가기 버튼을 눌렀을 때 호출된다.
+ */
 @Composable
 fun ExtensionPractice(onBack: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("hello@kotlin.org") }

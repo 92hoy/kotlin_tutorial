@@ -18,6 +18,11 @@ import com.example.kotlintutorial.ui.components.PracticeCard
 import com.example.kotlintutorial.ui.components.PracticeScaffold
 import com.example.kotlintutorial.ui.components.ResultRow
 
+/**
+ * 실습 화면의 로딩 상태. 대기, 로딩, 성공, 실패 네 가지뿐임을 타입으로 고정한다.
+ *
+ * Kotlin 포인트: sealed라서 when에서 하나라도 빠뜨리면 컴파일 에러가 난다.
+ */
 private sealed interface LoadState {
     data object Idle : LoadState
     data object Loading : LoadState
@@ -25,6 +30,7 @@ private sealed interface LoadState {
     data class Error(val code: Int, val message: String) : LoadState
 }
 
+/** 화면 상단 "Java 비교" 팝오버 내용. instanceof 분기와 sealed + when 비교. */
 private val OVERVIEW_TIP = JavaCompareTip(
     title = "sealed + when vs Java instanceof/switch",
     diffSummary = "상태별 데이터를 다르게 담으면서도 컴파일러가 모든 분기를 검사해 누락을 막고, 분기 안에서 자동 스마트 캐스트합니다.",
@@ -47,6 +53,7 @@ private val OVERVIEW_TIP = JavaCompareTip(
     """,
 )
 
+/** 스마트 캐스트 카드의 Java 비교 팝오버 내용. 명시적 캐스팅과 비교. */
 private val SMART_CAST_TIP = JavaCompareTip(
     title = "스마트 캐스트 (Smart Cast)",
     diffSummary = "is로 타입을 확인한 순간 별도 형변환 없이 해당 하위 타입의 프로퍼티에 바로 접근합니다.",
@@ -61,6 +68,13 @@ private val SMART_CAST_TIP = JavaCompareTip(
     """,
 )
 
+/**
+ * sealed 상태와 when 실습 화면. 칩으로 상태를 바꾸면 when 분기 결과가 바뀐다.
+ *
+ * Kotlin 포인트: `is Success`로 확인한 뒤에는 캐스팅 없이 바로 items에 접근한다(스마트 캐스트).
+ *
+ * @param onBack 뒤로 가기 버튼을 눌렀을 때 호출된다.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SealedStatePractice(onBack: () -> Unit) {

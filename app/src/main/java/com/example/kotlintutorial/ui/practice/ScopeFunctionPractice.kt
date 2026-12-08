@@ -22,6 +22,11 @@ import com.example.kotlintutorial.ui.components.PracticeCard
 import com.example.kotlintutorial.ui.components.PracticeScaffold
 import com.example.kotlintutorial.ui.components.ResultRow
 
+/**
+ * 스코프 함수 다섯 가지와 각각의 특징(객체 참조 방식, 반환값, 예시 코드)을 묶은 목록.
+ *
+ * Kotlin 포인트: enum도 생성자 프로퍼티를 가질 수 있어서 설명 데이터를 한곳에 모을 수 있다.
+ */
 private enum class ScopeKind(
     val fnName: String,
     val receiver: String,
@@ -123,6 +128,7 @@ private enum class ScopeKind(
     ),
 }
 
+/** 화면 상단 "Java 비교" 팝오버 내용. setter 반복 호출과 apply 비교. */
 private val OVERVIEW_TIP = JavaCompareTip(
     title = "스코프 함수 5종 한눈에",
     diffSummary = "임시 변수 선언과 변수명 반복을 줄이는 Kotlin 고유 문법입니다. '참조 방식(it vs this)'과 '반환값(결과 vs 자신)' 2가지 기준으로 고릅니다.",
@@ -138,6 +144,11 @@ private val OVERVIEW_TIP = JavaCompareTip(
     """,
 )
 
+/**
+ * 스코프 함수 실습 화면. 칩으로 함수를 고르면 it/this, 반환값, 예시 코드가 함께 바뀐다.
+ *
+ * @param onBack 뒤로 가기 버튼을 눌렀을 때 호출된다.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ScopeFunctionPractice(onBack: () -> Unit) {
