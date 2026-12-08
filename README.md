@@ -1,6 +1,7 @@
 # Kotlin Tutorial
 
-> 🌐 웹에서 바로 보기 (GitHub Pages): https://92hoy.github.io/kotlin_tutorial/
+> 🌐 웹에서 바로 보기 (GitHub Pages): https://92hoy.github.io/kotlin_tutorial/  
+> 🛡️ Cloudflare Worker (WAF + Rate Limiting 적용): https://kotlin-tutorial.hoy9209.workers.dev
 
 Java로만 안드로이드 앱을 만들어 오다가, Kotlin 핵심 문법을 직접 만져 보면서 익히려고 만든 Jetpack Compose 실습 앱임.
 처음에는 기능을 많이 넣었다가, 실무에서 가장 자주 쓰는 **7가지 핵심 문법**과 **Java 비교**에 집중하도록 줄였음.
