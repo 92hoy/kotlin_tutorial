@@ -551,6 +551,14 @@
     .footer a { color: var(--primary-text); text-decoration: none; font-weight: 600; }
     .footer a:hover { text-decoration: underline; }
     input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .ai-badge {
+      font-size: 11.5px; font-weight: 700; white-space: nowrap;
+      padding: 5px 10px; border-radius: 999px;
+      color: var(--primary-text);
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    @media (max-width: 640px) { .ai-badge { display: none; } }
   </style>
 </head>
 <body>
@@ -721,8 +729,8 @@
       coRaf: null,
       // Perf live benchmark simulator
       benchRunning: false,
-      benchJavaPct: 0,
-      benchKtPct: 0,
+      benchPct: {},
+      benchMs: {},
       benchDone: false,
       benchRaf: null,
       // Arcade states
@@ -808,21 +816,21 @@
       `;
     }
 
-    function renderDonut(pct, color, label, sub) {
-      const r = 28;
-      const c = 2 * Math.PI * r;
-      const offset = c * (1 - pct / 100);
+    /* 로딩 시뮬레이터 가상 지연(ms). 순차는 합계, 병렬은 가장 느린 값만큼 걸린다. */
+    const BENCH_API_MS = [600, 700, 800];
+    const BENCH_SEQ_MS = BENCH_API_MS.reduce((a, b) => a + b, 0);
+    const BENCH_PAR_MS = Math.max(...BENCH_API_MS);
+    const BENCH_LANES = [
+      { id: "seq", color: "java", label: "순차 호출 (Java 블로킹 / Kotlin suspend 순차 모두 동일)", code: "a(); b(); c();", total: BENCH_SEQ_MS },
+      { id: "javaPar", color: "java", label: "Java CompletableFuture 병렬", code: "allOf(supplyAsync(a), supplyAsync(b), supplyAsync(c)).join()", total: BENCH_PAR_MS },
+      { id: "ktPar", color: "kt", label: "Kotlin async / await 병렬", code: "listOf(async { a() }, async { b() }, async { c() }).awaitAll()", total: BENCH_PAR_MS },
+    ];
+
+    /* 근거 있는 사실만 담은 요약 카드. 퍼센트 그래프 대신 사용. */
+    function renderFact(icon, label, sub) {
       return `
         <div class="donut-card">
-          <div class="donut-wrap">
-            <svg width="72" height="72" viewBox="0 0 72 72">
-              <circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="7"></circle>
-              <circle cx="36" cy="36" r="${r}" fill="none" stroke="${color}" stroke-width="7"
-                stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
-                stroke-linecap="round" transform="rotate(-90 36 36)"></circle>
-            </svg>
-            <div class="donut-center">${pct}%</div>
-          </div>
+          <div class="donut-wrap" style="display:grid;place-items:center;font-size:30px;">${icon}</div>
           <div>
             <div style="font-size:14px;font-weight:700;">${label}</div>
             <div style="font-size:12px;color:var(--text-2);margin-top:2px;">${sub}</div>
@@ -1030,9 +1038,9 @@
             <p>왼쪽에서 직접 조작하고, 오른쪽에서 Java와 Kotlin 코드를 나란히 비교하세요. 작은 <strong>ⓘ</strong> 아이콘에 마우스를 올리면 장단점이 간략히 뜹니다.</p>
           </div>
           <div class="hero-stats">
-            <div class="hero-stat"><strong>-65%</strong><span>평균 코드량</span></div>
-            <div class="hero-stat"><strong>0%</strong><span>컴파일 NPE</span></div>
-            <div class="hero-stat"><strong>2×</strong><span>async 병렬</span></div>
+            <div class="hero-stat"><strong>7</strong><span>핵심 문법</span></div>
+            <div class="hero-stat"><strong>Java ↔ Kt</strong><span>코드 나란히 비교</span></div>
+            <div class="hero-stat"><strong>직접 실행</strong><span>입력하며 결과 확인</span></div>
           </div>
         </section>
 
@@ -1068,25 +1076,29 @@
     /* ---------------- TAB 2: PERFORMANCE & CHARTS ---------------- */
     function renderPerfPage() {
       const bars = [
-        { title: "동시성 메모리 (1,000개 작업)", jLbl: "~1,000MB", jPct: 100, kLbl: "~3MB", kPct: 4, pro: "코루틴은 OS 스레드가 아닌 힙 객체라 수만 개도 가볍습니다.", con: "블로킹 I/O를 Dispatchers.Default에 넣으면 스레드 풀이 막힙니다." },
-        { title: "모델·Null 방어 코드량", jLbl: "100%", jPct: 100, kLbl: "35%", kPct: 35, pro: "data class와 ?. ?: 연산자로 보일러플레이트를 크게 줄입니다.", con: "자동 생성 메서드가 늘어 APK 메서드 수(DEX)에 미세 영향이 있습니다." },
-        { title: "고차함수·스코프 객체 할당", jLbl: "익명 객체", jPct: 72, kLbl: "0건 (inline)", kPct: 6, pro: "inline 컴파일로 람다 객체 생성 및 GC 부담을 없앱니다.", con: "큰 함수를 inline하면 바이트코드 크기가 커질 수 있습니다." },
-        { title: "순수 CPU 연산 (JVM/ART)", jLbl: "100%", jPct: 100, kLbl: "100%", kPct: 100, pro: "동일 JVM 바이트코드로 컴파일되어 Java와 연산 속도가 동등합니다.", con: "클린 빌드 속도는 Kotlin 컴파일러가 javac보다 다소 느릴 수 있습니다." },
+        { title: "동시 작업 1,000개를 띄울 때 필요한 스레드", jLbl: "스레드 1,000개", jPct: 100, kLbl: "작은 스레드 풀 공유", kPct: 10, pro: "스레드는 각자 스택을 따로 잡지만, 코루틴은 일시 중단될 때 스레드를 반납해서 적은 수의 스레드를 나눠 쓴다.", con: "막대 길이는 경향을 보여 주는 예시임. 실제 메모리 사용량은 기기, 스택 크기 설정, 작업 내용에 따라 다르다." },
+        { title: "User 모델 클래스 코드 줄 수 (필드 3개 예시)", jLbl: "약 40줄", jPct: 100, kLbl: "1줄", kPct: 3, pro: "data class가 생성자, getter, equals, hashCode, toString, copy를 만들어 준다.", con: "줄 수는 이 페이지의 예시 코드 기준임. Java도 record(16+)나 Lombok을 쓰면 크게 줄어든다." },
+        { title: "inline 고차함수 호출 시 람다 객체 생성", jLbl: "람다 객체 생성될 수 있음", jPct: 100, kLbl: "inline이면 생성 안 됨", kPct: 4, pro: "inline 함수는 호출 지점에 본문이 복사되어 람다 객체를 만들지 않는다. filter, map, let 등이 inline임.", con: "큰 함수를 inline하면 바이트코드가 커진다. 막대 길이는 개념 비교용." },
+        { title: "순수 CPU 연산 속도 (JVM/ART)", jLbl: "동등", jPct: 100, kLbl: "동등", kPct: 100, pro: "둘 다 같은 JVM 바이트코드로 컴파일되므로 연산 속도는 사실상 같다.", con: "클린 빌드는 Kotlin 컴파일러가 javac보다 느린 편이다." },
       ];
 
       return `
         <div class="grid-3">
-          ${renderDonut(97, "var(--primary)", "POJO 코드 절감", "Java 42줄 → data class 1줄")}
-          ${renderDonut(99, "var(--teal)", "동시성 메모리 절감", "스레드 1GB → 코루틴 3MB")}
-          ${renderDonut(100, "var(--ok)", "JVM 호환성", "기존 Java 코드와 100% 상호운용")}
+          ${renderFact("📦", "모델 코드", "User 예시: Java 약 40줄 → data class 1줄")}
+          ${renderFact("🧵", "동시 작업", "스레드를 작업마다 만들지 않고 코루틴이 나눠 씀")}
+          ${renderFact("🔁", "Java 호환", "같은 프로젝트에서 Java와 Kotlin을 서로 호출 가능")}
+        </div>
+
+        <div class="mini-box" style="margin:14px 0;">
+          <div style="font-size:13px;">ℹ️ 이 탭의 막대와 시뮬레이터는 <strong>개념을 설명하기 위한 예시 값</strong>임. 실제 기기에서 측정한 벤치마크 결과가 아님.</div>
         </div>
 
         <div class="workbench">
           <div class="card">
             <div class="card-head">
               <div class="card-title-wrap">
-                <span class="card-title">📊 Java vs Kotlin 성능·구조 차트</span>
-                ${renderInfoTip("JVM/Android 런타임 기준의 실제 차이를 시각화했습니다.", "단순 수치보다 워크로드 특성(I/O vs CPU)에 맞춰 선택해야 합니다.")}
+                <span class="card-title">📊 Java vs Kotlin 구조 비교 (예시)</span>
+                ${renderInfoTip("런타임 성능 자체는 거의 같고, 차이는 코드 양과 동시성 처리 방식에서 난다.", "막대 길이는 개념 비교용 예시 값이며 측정값이 아님.")}
               </div>
             </div>
             <div class="stage" style="gap:16px;">
@@ -1099,12 +1111,12 @@
                   <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
                     <span style="width:46px;font-weight:700;color:var(--java);">Java</span>
                     <div class="bar-track" style="flex:1;"><div class="bar-fill bar-java" style="width:${b.jPct}%"></div></div>
-                    <span class="mono" style="width:74px;text-align:right;font-size:11.5px;">${b.jLbl}</span>
+                    <span class="mono" style="width:128px;text-align:right;font-size:11.5px;">${b.jLbl}</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
                     <span style="width:46px;font-weight:700;color:var(--primary-text);">Kotlin</span>
                     <div class="bar-track" style="flex:1;"><div class="bar-fill bar-kt" style="width:${b.kPct}%"></div></div>
-                    <span class="mono" style="width:74px;text-align:right;font-size:11.5px;">${b.kLbl}</span>
+                    <span class="mono" style="width:128px;text-align:right;font-size:11.5px;">${b.kLbl}</span>
                   </div>
                 </div>
               `).join("")}
@@ -1116,30 +1128,28 @@
               <div>
                 <div class="card-title-wrap">
                   <span class="card-title">⚡ 라이브 로딩 시뮬레이터</span>
-                  ${renderInfoTip("코루틴 async 병렬 호출이 순차 호출 대비 체감 응답 시간을 절반으로 줄입니다.", "네트워크 대역폭이나 서버 Rate Limit은 별도로 고려해야 합니다.")}
+                  ${renderInfoTip("병렬 호출은 가장 느린 API 하나만큼만 기다린다. Java도 CompletableFuture로 병렬 호출이 가능하므로, 같은 조건이면 시간은 같고 차이는 코드 작성 방식에서 난다.", "지연 시간은 가상의 값(600 / 700 / 800ms)임. 실제 네트워크와 서버 상황은 반영하지 않는다.")}
                 </div>
-                <div class="card-sub">API 3건 동시 조회 시뮬레이션 (로딩바 비교)</div>
+                <div class="card-sub">가상 API 3건(600 · 700 · 800ms) 조회 시뮬레이션</div>
               </div>
               <button type="button" class="btn btn-primary" id="runBenchBtn" ${state.benchRunning ? "disabled" : ""}>${state.benchRunning ? "실행 중..." : "시뮬레이션 시작"}</button>
             </div>
             <div class="stage" style="gap:14px;">
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-                  <strong style="color:var(--java);">Java 순차 블로킹 호출 (API 1 → 2 → 3)</strong>
-                  <span class="mono">${Math.round(state.benchJavaPct)}%</span>
+              ${BENCH_LANES.map(l => `
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
+                    <strong style="color:var(${l.color === "java" ? "--java" : "--primary-text"});">${l.label}</strong>
+                    <span class="mono">${state.benchMs[l.id] == null ? "-" : state.benchMs[l.id] + "ms"}</span>
+                  </div>
+                  <div class="bar-track" style="height:16px;"><div class="bar-fill bar-${l.color === "java" ? "java" : "kt"}" style="width:${state.benchPct[l.id] || 0}%"></div></div>
+                  <div class="mono" style="font-size:11px;color:var(--text-2);margin-top:4px;">${l.code}</div>
                 </div>
-                <div class="bar-track" style="height:16px;"><div class="bar-fill bar-java" style="width:${state.benchJavaPct}%"></div></div>
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-                  <strong style="color:var(--primary-text);">Kotlin Coroutine async 병렬 호출</strong>
-                  <span class="mono">${Math.round(state.benchKtPct)}%</span>
-                </div>
-                <div class="bar-track" style="height:16px;"><div class="bar-fill bar-kt" style="width:${state.benchKtPct}%"></div></div>
-              </div>
+              `).join("")}
               <div class="mini-box">
                 <div style="font-size:13px;font-weight:600;">
-                  ${state.benchDone ? "✅ 완료! Kotlin async 병렬 로딩이 약 2.4배 빠르게 화면을 렌더링했습니다." : state.benchRunning ? "⏳ 3개 엔드포인트(프로필·피드·알림) 응답 대기 중..." : "오른쪽 상단 '시뮬레이션 시작'을 눌러 로딩 속도 차이를 비교해 보세요."}
+                  ${state.benchDone
+                    ? `✅ 순차 ${BENCH_SEQ_MS}ms, 병렬 ${BENCH_PAR_MS}ms (약 ${(BENCH_SEQ_MS / BENCH_PAR_MS).toFixed(1)}배). Java와 Kotlin 모두 병렬로 호출하면 시간은 같고, Kotlin은 순차 코드 모양 그대로 병렬화할 수 있다는 점이 다름.`
+                    : state.benchRunning ? "⏳ 가상 API 3건(프로필·피드·알림) 응답 대기 중..." : "오른쪽 상단 '시뮬레이션 시작'을 눌러 순차 호출과 병렬 호출을 비교해 보세요."}
                 </div>
               </div>
             </div>
@@ -1270,7 +1280,7 @@
         }
         if (dt >= target) {
           state.coRunning = false;
-          state.coStatus = mode === "seq" ? "순차 완료 (1.4s)" : "async 병렬 완료 — 2배 빠름!";
+          state.coStatus = mode === "seq" ? "순차 완료 (1.4s)" : "async 병렬 완료 (700ms 작업 2개 → 약 700ms)";
           state.coRaf = null; render(); return;
         }
         render(); state.coRaf = requestAnimationFrame(tick);
@@ -1281,13 +1291,15 @@
     function runBenchmark() {
       if (state.benchRaf) cancelAnimationFrame(state.benchRaf);
       state.benchRunning = true; state.benchDone = false;
-      state.benchJavaPct = 0; state.benchKtPct = 0;
+      state.benchPct = {}; state.benchMs = {};
       const start = performance.now();
       function tick(now) {
         const dt = now - start;
-        state.benchKtPct = Math.min((dt / 900) * 100, 100);
-        state.benchJavaPct = Math.min((dt / 2100) * 100, 100);
-        if (dt >= 2100) {
+        BENCH_LANES.forEach(l => {
+          state.benchPct[l.id] = Math.min((dt / l.total) * 100, 100);
+          if (dt >= l.total) state.benchMs[l.id] = l.total;
+        });
+        if (dt >= BENCH_SEQ_MS) {
           state.benchRunning = false; state.benchDone = true; state.benchRaf = null; render(); return;
         }
         render(); state.benchRaf = requestAnimationFrame(tick);
@@ -1344,6 +1356,7 @@
               <button type="button" class="nav-tab ${state.navTab === "arcade" ? "active" : ""}" data-nav="arcade">🎮 코틀린 놀이터</button>
             </nav>
             <div class="nav-right">
+              <span class="ai-badge" title="이 페이지는 Claude와 Gemini를 활용해 기획하고 구현했음">✨ Built with Claude · Gemini</span>
               <button type="button" class="icon-btn" id="themeBtn" title="다크/라이트 전환">${state.theme === "dark" ? "☀️" : "🌙"}</button>
             </div>
           </div>
@@ -1354,6 +1367,7 @@
         <footer class="footer">
           <div class="footer-inner">
             <span><strong>Kotlin Lab</strong> · Java 안드로이드 개발자를 위한 비주얼 학습 포트폴리오</span>
+            <span>이 페이지와 앱은 AI 도구(Claude, Gemini)를 활용해 기획하고 구현했음. 성능 탭의 수치는 예시 값임.</span>
             <a href="https://github.com/92hoy/kotlin_tutorial" target="_blank" rel="noopener">GitHub 저장소 →</a>
           </div>
         </footer>

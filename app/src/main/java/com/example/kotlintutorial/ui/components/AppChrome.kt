@@ -198,7 +198,10 @@ fun AppBottomNavBar(
 }
 
 /**
- * 페이지 하단을 깔끔하게 마무리하는 미니 푸터.
+ * 홈, 단계 비교, Java→Kt 탭 하단에 붙는 미니 푸터.
+ * 앱 이름과 버전, 단계별 핵심, AI 도구 활용 안내를 보여 준다.
+ *
+ * @param modifier 바깥 여백 등 배치 설정.
  */
 @Composable
 fun AppFooter(modifier: Modifier = Modifier) {
@@ -237,9 +240,15 @@ fun AppFooter(modifier: Modifier = Modifier) {
                 }
             }
             Text(
-                text = "Java에서 Kotlin으로 넘어갈 때 꼭 필요한 7가지 핵심만 담았습니다.",
+                text = "Java에서 Kotlin으로 넘어갈 때 꼭 필요한 7가지 핵심만 담았음.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            // AI 도구 활용 사실을 앱 안에서도 밝히기 위함.
+            Text(
+                text = "✨ 이 앱은 AI 도구(Claude, Gemini)를 활용해 기획하고 구현했음.",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
             )
             Row(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

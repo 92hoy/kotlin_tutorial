@@ -19,12 +19,18 @@ import com.example.kotlintutorial.ui.components.PracticeCard
 import com.example.kotlintutorial.ui.components.PracticeScaffold
 import com.example.kotlintutorial.ui.components.ResultRow
 
+/**
+ * data class 실습에 쓰는 사용자 모델.
+ *
+ * Kotlin 포인트: 한 줄 선언으로 equals, hashCode, toString, copy, componentN이 생긴다.
+ */
 data class UserProfile(
     val name: String,
     val level: Int,
     val role: String,
 )
 
+/** 화면 상단 "Java 비교" 팝오버 내용. POJO와 data class 비교. */
 private val OVERVIEW_TIP = JavaCompareTip(
     title = "data class vs Java POJO",
     diffSummary = "data class 한 줄이면 getter, equals, hashCode, toString, copy까지 컴파일러가 자동 생성합니다. Java는 수십 줄 보일러플레이트가 필요합니다.",
@@ -44,6 +50,7 @@ private val OVERVIEW_TIP = JavaCompareTip(
     """,
 )
 
+/** copy 카드의 Java 비교 팝오버 내용. */
 private val COPY_TIP = JavaCompareTip(
     title = "불변 객체 copy() vs 새 객체 생성",
     diffSummary = "원본을 수정하지 않고 바꾸고 싶은 프로퍼티만 이름 인자로 지정해 새 인스턴스를 만듭니다.",
@@ -51,6 +58,7 @@ private val COPY_TIP = JavaCompareTip(
     javaCode = "UserProfile next = new UserProfile(user.getName(), user.getLevel() + 1, user.getRole());",
 )
 
+/** 구조 분해 카드의 Java 비교 팝오버 내용. */
 private val DESTRUCTURE_TIP = JavaCompareTip(
     title = "구조 분해 선언 vs getter 나열",
     diffSummary = "프로퍼티를 선언 순서대로 여러 변수에 한 번에 꺼낼 수 있습니다.",
@@ -62,6 +70,7 @@ private val DESTRUCTURE_TIP = JavaCompareTip(
     """,
 )
 
+/** == 와 === 비교 카드의 Java 비교 팝오버 내용. */
 private val EQUALS_TIP = JavaCompareTip(
     title = "== 값 비교 vs Java equals()",
     diffSummary = "Kotlin의 ==는 내부적으로 equals()를 호출합니다. 참조 주소 비교는 ===를 씁니다.",
@@ -75,6 +84,11 @@ private val EQUALS_TIP = JavaCompareTip(
     """,
 )
 
+/**
+ * data class 실습 화면. copy로 값을 바꾸고 구조 분해, ==, === 결과를 비교한다.
+ *
+ * @param onBack 뒤로 가기 버튼을 눌렀을 때 호출된다.
+ */
 @Composable
 fun DataClassPractice(onBack: () -> Unit) {
     val origin = remember { UserProfile(name = "민수", level = 1, role = "Android") }

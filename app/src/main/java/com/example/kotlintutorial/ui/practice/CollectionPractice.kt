@@ -21,12 +21,17 @@ import com.example.kotlintutorial.ui.components.PracticeCard
 import com.example.kotlintutorial.ui.components.PracticeScaffold
 import com.example.kotlintutorial.ui.components.ResultRow
 
+/**
+ * 컬렉션 연산 실습에 쓰는 예시 작업 데이터.
+ * 실습 화면에서 filter, map, groupBy를 적용해 보는 대상임.
+ */
 private data class SampleTask(
     val title: String,
     val tag: String,
     val priority: Int,
 )
 
+/** 실습용 고정 작업 목록. 태그별로 묶이도록 UI, 네트워크, 테스트 작업을 섞어 둠. */
 private val SAMPLE_TASKS = listOf(
     SampleTask("로그인 화면 구현", "UI", 3),
     SampleTask("API 예외 처리", "네트워크", 5),
@@ -35,6 +40,7 @@ private val SAMPLE_TASKS = listOf(
     SampleTask("단위 테스트 작성", "테스트", 4),
 )
 
+/** 화면 상단 "Java 비교" 팝오버 내용. stream()/collect()와 Kotlin 컬렉션 함수 비교. */
 private val OVERVIEW_TIP = JavaCompareTip(
     title = "Kotlin 컬렉션 vs Java Stream",
     diffSummary = "Kotlin은 stream()이나 collect(Collectors.toList()) 없이 List에서 바로 filter/map/groupBy를 체이닝합니다.",
@@ -51,6 +57,7 @@ private val OVERVIEW_TIP = JavaCompareTip(
     """,
 )
 
+/** groupBy 카드의 Java 비교 팝오버 내용. Collectors.groupingBy와 비교. */
 private val GROUP_BY_TIP = JavaCompareTip(
     title = "groupBy 한 줄 vs Collectors.groupingBy",
     diffSummary = "키를 뽑는 람다만 넘기면 Map<K, List<V>>로 즉시 묶어 줍니다.",
@@ -61,6 +68,14 @@ private val GROUP_BY_TIP = JavaCompareTip(
     """,
 )
 
+/**
+ * 컬렉션 연산 실습 화면. 태그를 골라 filter, map, groupBy 결과가 바로 바뀌는 걸 확인한다.
+ *
+ * Kotlin 포인트: List에 바로 filter, map을 이어 붙인다. Java처럼 stream()으로 바꾸고
+ * collect()로 되돌릴 필요가 없음.
+ *
+ * @param onBack 뒤로 가기 버튼을 눌렀을 때 호출된다.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CollectionPractice(onBack: () -> Unit) {
