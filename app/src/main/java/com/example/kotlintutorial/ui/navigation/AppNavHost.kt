@@ -1,64 +1,84 @@
 package com.example.kotlintutorial.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.kotlintutorial.ui.architecture.ArchitectureScreen
-import com.example.kotlintutorial.ui.home.TutorialHomeScreen
-import com.example.kotlintutorial.ui.topic.TopicScreen
-import com.example.kotlintutorial.ui.tutorial.Topic
-import com.example.kotlintutorial.ui.tutorial.topics
+import com.example.kotlintutorial.ui.components.AppBottomNavBar
+import com.example.kotlintutorial.ui.components.AppTopHeader
+import com.example.kotlintutorial.ui.components.MainTab
+import com.example.kotlintutorial.ui.home.HomeScreen
+import com.example.kotlintutorial.ui.home.JavaBridgeScreen
+import com.example.kotlintutorial.ui.home.LevelCompareScreen
+import com.example.kotlintutorial.ui.model.coreLessons
 
-/** 홈 화면의 Navigation 목적지 이름. */
-private const val ROUTE_HOME = "home"
-
-/** 앱 구조 화면의 Navigation 목적지 이름. */
-private const val ROUTE_ARCHITECTURE = "architecture"
-
-/** 기능 상세 화면의 경로 형식. `{id}` 자리에 [Topic.id]가 들어간다. */
-private const val ROUTE_TOPIC = "topic/{id}"
-
-/** 실습 화면의 경로 형식. `{id}` 자리에 [Topic.id]가 들어간다. */
-private const val ROUTE_DEMO = "demo/{id}"
+private const val ROUTE_MAIN = "main"
+private const val ROUTE_PRACTICE = "practice/{id}"
 
 /**
- * 앱 전체의 화면 이동을 담당한다.
- * 홈 → 기능 상세 → 실습 화면 순서로 들어가고, 홈에서 앱 구조 화면으로도 갈 수 있다.
- *
- * Kotlin 포인트: `NavHost { }`의 마지막 인자가 람다라서 DSL처럼 읽힌다.
- * 기능마다 목적지를 등록하지 않고 `{id}` 인자 하나로 [topics] 전체를 처리하므로
- * 기능이 늘어도 이 코드는 그대로임.
+ * 상단 헤더 + 하단 3탭 네비게이션을 갖춘 메인 셸과 전체 화면 실습 화면을 연결한다.
  */
 @Composable
-fun AppNavHost() {
+fun AppNavHost(
+    isDarkTheme: Boolean,
+    onToggleTheme: () -> Unit,
+) {
     val navController = rememberNavController()
+    var currentTab by rememberSaveable { mutableStateOf(MainTab.HOME) }
 
-    /** 경로 인자로 받은 id에 해당하는 기능을 찾는다. 없으면 null. */
-    fun findTopic(id: String?): Topic? = topics.firstOrNull { it.id == id }
+    NavHost(navController = navController, startDestination = ROUTE_MAIN) {
+        composable(ROUTE_MAIN) {
+            Scaffold(
+                containerColor = MaterialTheme.colorScheme.background,
+                topBar = {
+                    AppTopHeader(
+                        isDarkTheme = isDarkTheme,
+                        onToggleTheme = onToggleTheme,
+                    )
+                },
+                bottomBar = {
+                    AppBottomNavBar(
+                        currentTab = currentTab,
+                        onSelectTab = { currentTab = it },
+                    )
+                },
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                ) {
+                    when (currentTab) {
+                        MainTab.HOME -> HomeScreen(
+                            lessons = coreLessons,
+                            onOpenLesson = { lesson -> navController.navigate("practice/${lesson.id}") },
+                            onOpenLevelCompare = { currentTab = MainTab.LEVELS },
+                        )
 
-    NavHost(navController = navController, startDestination = ROUTE_HOME) {
-        composable(ROUTE_HOME) {
-            TutorialHomeScreen(
-                topics = topics,
-                onOpenTopic = { topic -> navController.navigate("topic/" + topic.id) },
-                onOpenArchitecture = { navController.navigate(ROUTE_ARCHITECTURE) },
-            )
-        }
-        composable(ROUTE_ARCHITECTURE) {
-            ArchitectureScreen(onBack = { navController.popBackStack() })
-        }
-        composable(ROUTE_TOPIC) { entry ->
-            findTopic(entry.arguments?.getString("id"))?.let { topic ->
-                TopicScreen(
-                    topic = topic,
-                    onBack = { navController.popBackStack() },
-                    onRunDemo = { navController.navigate("demo/" + topic.id) },
-                )
+                        MainTab.LEVELS -> LevelCompareScreen(
+                            lessons = coreLessons,
+                            onOpenLesson = { lesson -> navController.navigate("practice/${lesson.id}") },
+                        )
+
+                        MainTab.BRIDGE -> JavaBridgeScreen()
+                    }
+                }
             }
         }
-        composable(ROUTE_DEMO) { entry ->
-            findTopic(entry.arguments?.getString("id"))?.let { topic -> topic.demo() }
+        composable(ROUTE_PRACTICE) { entry ->
+            val id = entry.arguments?.getString("id")
+            val lesson = coreLessons.firstOrNull { it.id == id }
+            lesson?.content { navController.popBackStack() }
         }
     }
 }
