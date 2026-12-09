@@ -661,7 +661,7 @@
         levelLabel: "중급",
         icon: "🔎",
         desc: "Java의 stream() · collect(Collectors.toList()) 같은 보일러플레이트 없이 List에서 바로 filter, map, groupBy를 체이닝합니다.",
-        watch: "👉 태그 버튼과 최소 우선순위(P1~P5) 버튼을 클릭해 보세요. 조건에 맞지 않는 항목이 걸러지고 남은 항목만 태그별 버킷으로 자동 분류됩니다.",
+        watch: "👉 태그 버튼과 아래 우선순위 슬라이더를 좌우로 움직여 보세요. 조건에 맞지 않는 항목이 걸러지고 남은 항목만 태그별 버킷으로 자동 분류됩니다.",
         pro: "stream()/collect() 없이 직관적인 체이닝으로 필터·그룹핑을 끝냅니다.",
         con: "대용량 리스트는 단계마다 중간 리스트가 생기므로 asSequence()를 써야 합니다.",
         ktCode: `val result = tasks\n    .filter { it.priority >= 3 }\n    .map { it.title }\n\nval byTag = tasks.groupBy { it.tag }`,
@@ -916,6 +916,29 @@
     }
 
     /* ---------------- TAB 1: LAB ---------------- */
+    function renderCollectionResults() {
+      const okFn = (t) => (state.colTag === "전체" || t.tag === state.colTag) && t.priority >= state.colMinP;
+      const filtered = SAMPLE_TASKS.filter(okFn);
+      const grouped = {};
+      filtered.forEach(t => (grouped[t.tag] = grouped[t.tag] || []).push(t));
+      return `
+        <div class="chip-row">
+          ${SAMPLE_TASKS.map(t => {
+            const ok = okFn(t);
+            return `<span class="pill ${ok ? "pill-kt" : ""}" style="${ok ? "" : "opacity:0.35;text-decoration:line-through;background:var(--surface);"}">${t.title} P${t.priority}</span>`;
+          }).join("")}
+        </div>
+        <div class="grid-2">
+          ${Object.keys(grouped).length ? Object.entries(grouped).map(([k, arr]) => `
+            <div class="mini-box">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--primary-text);"><span>${k}</span><span>${arr.length}건</span></div>
+              <div style="font-size:12px;color:var(--text-2);">${arr.map(x => `• ${x.title}`).join("<br/>")}</div>
+            </div>
+          `).join("") : `<div style="font-size:12.5px;color:var(--text-2);">조건에 맞는 항목이 없습니다.</div>`}
+        </div>
+      `;
+    }
+
     function renderInteractiveLeft(topic) {
       if (topic.id === "null-safety") {
         const isNull = state.nullIsNull;
@@ -977,34 +1000,21 @@
 
       if (topic.id === "collections") {
         const tags = ["전체", "UI", "네트워크", "테스트"];
-        const okFn = (t) => (state.colTag === "전체" || t.tag === state.colTag) && t.priority >= state.colMinP;
-        const filtered = SAMPLE_TASKS.filter(okFn);
-        const grouped = {};
-        filtered.forEach(t => (grouped[t.tag] = grouped[t.tag] || []).push(t));
+        const filteredCount = SAMPLE_TASKS.filter(t => (state.colTag === "전체" || t.tag === state.colTag) && t.priority >= state.colMinP).length;
         return `
           <div class="stage">
             <div class="chip-row">
               ${tags.map(t => `<button type="button" class="chip ${state.colTag === t ? "selected" : ""}" data-coltag="${t}">${t}</button>`).join("")}
             </div>
-            <div style="font-size:12.5px;color:var(--text-2);">최소 우선순위 선택 (현재 <strong>P${state.colMinP} 이상</strong> · 통과 ${filtered.length}/${SAMPLE_TASKS.length}건)</div>
-            <div class="seg-group">
-              ${[1, 2, 3, 4, 5].map(p => `
-                <button type="button" class="seg-btn ${state.colMinP === p ? "selected" : ""}" data-colp="${p}">P${p}${p < 5 ? "+" : ""}</button>
-              `).join("")}
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div id="colStatusText" style="font-size:12.5px;color:var(--text-2);">최소 우선순위: <strong>P${state.colMinP} 이상</strong> · 통과 ${filteredCount}/${SAMPLE_TASKS.length}건</div>
+              <input type="range" id="colSlider" min="1" max="5" step="0.01" value="${state.colMinP}" style="cursor:pointer;" />
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);padding:0 2px;" class="mono">
+                <span>P1</span><span>P2</span><span>P3</span><span>P4</span><span>P5</span>
+              </div>
             </div>
-            <div class="chip-row">
-              ${SAMPLE_TASKS.map(t => {
-                const ok = okFn(t);
-                return `<span class="pill ${ok ? "pill-kt" : ""}" style="${ok ? "" : "opacity:0.35;text-decoration:line-through;background:var(--surface);"}">${t.title} P${t.priority}</span>`;
-              }).join("")}
-            </div>
-            <div class="grid-2">
-              ${Object.keys(grouped).length ? Object.entries(grouped).map(([k, arr]) => `
-                <div class="mini-box">
-                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--primary-text);"><span>${k}</span><span>${arr.length}건</span></div>
-                  <div style="font-size:12px;color:var(--text-2);">${arr.map(x => `• ${x.title}`).join("<br/>")}</div>
-                </div>
-              `).join("") : `<div style="font-size:12.5px;color:var(--text-2);">조건에 맞는 항목이 없습니다.</div>`}
+            <div id="colResultArea" style="display:flex;flex-direction:column;gap:12px;">
+              ${renderCollectionResults()}
             </div>
           </div>
         `;
@@ -1543,7 +1553,24 @@
       if (dcR) dcR.onclick = () => { state.dcName = "민수"; state.dcLevel = 1; render(); };
 
       root.querySelectorAll("[data-coltag]").forEach(el => { el.onclick = () => { state.colTag = el.dataset.coltag; render(); }; });
-      root.querySelectorAll("[data-colp]").forEach(el => { el.onclick = () => { state.colMinP = Number(el.dataset.colp); render(); }; });
+      const cSl = document.getElementById("colSlider");
+      if (cSl) {
+        cSl.oninput = (e) => {
+          const nextP = Math.round(Number(e.target.value));
+          if (nextP !== state.colMinP) {
+            state.colMinP = nextP;
+            const count = SAMPLE_TASKS.filter(t => (state.colTag === "전체" || t.tag === state.colTag) && t.priority >= state.colMinP).length;
+            const statusEl = document.getElementById("colStatusText");
+            const areaEl = document.getElementById("colResultArea");
+            if (statusEl) statusEl.innerHTML = `최소 우선순위: <strong>P${state.colMinP} 이상</strong> · 통과 ${count}/${SAMPLE_TASKS.length}건`;
+            if (areaEl) areaEl.innerHTML = renderCollectionResults();
+          }
+        };
+        cSl.onchange = (e) => {
+          state.colMinP = Math.round(Number(e.target.value));
+          e.target.value = state.colMinP;
+        };
+      }
 
       bindTxt("extText", "extText");
       bindTxt("extPrice", "extPrice", v => v.replace(/\D/g, ""));
